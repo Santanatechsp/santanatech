@@ -7,6 +7,11 @@
     <loc>https://santanatechsp.com.br/</loc>
   </url>
 
+  <!-- Diagnóstico gratuito -->
+  <url>
+    <loc>https://santanatechsp.com.br/diagnostico/</loc>
+  </url>
+
   <!-- Serviços principais -->
   <url>
     <loc>https://santanatechsp.com.br/sistemas-personalizados/</loc>

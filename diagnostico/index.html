@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Diagnóstico gratuito: em que nível está a operação da sua empresa? | Santana Tech</title>
+<meta content="Responda 9 perguntas rápidas e descubra o nível de organização, automação e uso de dados da sua empresa, quantas horas por mês sua equipe perde com tarefas repetitivas e qual é o próximo passo." name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<meta content="#071b2d" name="theme-color"/>
+<link href="https://santanatechsp.com.br/diagnostico/" rel="canonical"/>
+<link href="/assets/favicon.png" rel="icon" type="image/png"/>
+<link href="/assets/favicon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="pt_BR" property="og:locale"/>
+<meta content="Santana Tech" property="og:site_name"/>
+<meta content="Diagnóstico gratuito: em que nível está a operação da sua empresa?" property="og:title"/>
+<meta content="Em 2 minutos: seu nível de 1 a 4, as horas perdidas com tarefas repetitivas e um plano para o próximo passo." property="og:description"/>
+<meta content="https://santanatechsp.com.br/diagnostico/" property="og:url"/>
+<meta content="https://santanatechsp.com.br/assets/capa-santana-tech.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="/css/home.css" rel="stylesheet"/>
+<link href="/css/components.css" rel="stylesheet"/>
+<style>
+  /* =======================================================
+     DIAGNÓSTICO — página independente
+     ======================================================= */
+  .dg-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 140px 0 120px;
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(32, 199, 201, .22), transparent 60%),
+      radial-gradient(700px 380px at -10% 110%, rgba(118, 104, 244, .20), transparent 60%),
+      linear-gradient(160deg, var(--navy-950), var(--navy-850));
+    color: #fff;
+  }
+  .dg-hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .dg-hero h1 {
+    margin: 16px 0 18px;
+    font-family: Manrope, Inter, sans-serif;
+    font-size: clamp(34px, 4.4vw, 56px);
+    line-height: 1.06;
+    letter-spacing: -.035em;
+  }
+  .dg-hero h1 span { color: #72e2df; }
+  .dg-hero p.lead {
+    margin: 0 0 26px;
+    max-width: 560px;
+    color: rgba(255, 255, 255, .78);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .dg-hero-points {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 30px;
+    padding: 0;
+    list-style: none;
+  }
+  .dg-hero-points li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    color: rgba(255, 255, 255, .86);
+    font-size: 15px;
+  }
+  .dg-hero-points b {
+    display: grid;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(114, 226, 223, .14);
+    color: #72e2df;
+    font-size: 13px;
+  }
+  .dg-hero .button-light { min-height: 56px; font-size: 14px; }
+  .dg-note { display: block; margin-top: 14px; color: rgba(255,255,255,.55); font-size: 13px; }
+
+  /* Escada de níveis (hero e resultado) */
+  .dg-ladder {
+    display: grid;
+    gap: 12px;
+    padding: 26px;
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, .04);
+    backdrop-filter: blur(6px);
+  }
+  .dg-ladder small {
+    color: rgba(255, 255, 255, .55);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+  }
+  .dg-step {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .05);
+  }
+  .dg-step i {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 13px;
+    font-style: normal;
+    font-family: Manrope, Inter, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--navy-950);
+  }
+  .dg-step strong { display: block; font-size: 15px; }
+  .dg-step span { color: rgba(255, 255, 255, .62); font-size: 13px; }
+  .lv1 i, .lv1-bg { background: #ff8a7a; }
+  .lv2 i, .lv2-bg { background: var(--orange); }
+  .lv3 i, .lv3-bg { background: var(--cyan); }
+  .lv4 i, .lv4-bg { background: var(--green); }
+
+  /* Quiz */
+  .dg-app {
+    position: relative;
+    z-index: 2;
+    margin-top: -64px;
+    padding-bottom: 96px;
+  }
+  .dg-card {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 38px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: var(--shadow-md);
+  }
+  .dg-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .dg-progress {
+    height: 8px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--surface);
+  }
+  .dg-progress i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+    transition: width .35s ease;
+  }
+  .dg-question { border: 0; margin: 0; padding: 0; }
+  .dg-question legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-family: Manrope, Inter, sans-serif;
+    font-size: clamp(22px, 2.6vw, 28px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+  }
+  .dg-question .dg-help {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .dg-options { display: grid; gap: 12px; }
+  .dg-option {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 17px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease, transform .15s ease;
+  }
+  .dg-option:hover { border-color: rgba(46, 125, 241, .45); transform: translateY(-1px); }
+  .dg-option input { position: absolute; opacity: 0; pointer-events: none; }
+  .dg-option .dg-radio {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border: 2px solid rgba(13, 48, 75, .25);
+    border-radius: 50%;
+    transition: border .15s ease;
+  }
+  .dg-option span.txt { font-size: 15px; font-weight: 600; line-height: 1.45; }
+  .dg-option input:checked ~ .dg-radio { border: 7px solid var(--blue); }
+  .dg-option:has(input:checked) { border-color: var(--blue); background: #f2f7ff; }
+  .dg-option input:focus-visible ~ .dg-radio { outline: 3px solid rgba(46,125,241,.35); outline-offset: 3px; }
+  .dg-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+  }
+  .dg-back {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 10px 0;
+  }
+  .dg-back[disabled] { visibility: hidden; }
+  .dg-next[disabled] { opacity: .45; pointer-events: none; }
+  button.button { border: 0; }
+
+  /* Resultado */
+  .dg-result[hidden], .dg-quiz[hidden] { display: none; }
+  .dg-result-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: center;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--border);
+  }
+  .dg-badge {
+    display: grid;
+    width: 112px;
+    height: 112px;
+    place-items: center;
+    border-radius: 28px;
+    color: var(--navy-950);
+    text-align: center;
+  }
+  .dg-badge b { display: block; font-family: Manrope, Inter, sans-serif; font-size: 44px; line-height: 1; }
+  .dg-badge small { font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+  .dg-result-head h2 {
+    margin: 6px 0 8px;
+    font-family: Manrope, Inter, sans-serif;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.12;
+    letter-spacing: -.03em;
+  }
+  .dg-result-head p { margin: 0; color: var(--muted); line-height: 1.7; }
+  .dg-meter {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 26px 0 8px;
+  }
+  .dg-meter span {
+    height: 10px;
+    border-radius: 99px;
+    background: var(--surface);
+  }
+  .dg-meter span.lv1-bg { background: #ff8a7a; }
+  .dg-meter span.lv2-bg { background: var(--orange); }
+  .dg-meter span.lv3-bg { background: var(--cyan); }
+  .dg-meter span.lv4-bg { background: var(--green); }
+  .dg-meter-labels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .dg-meter-labels span.on { color: var(--ink); }
+  .dg-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 28px 0;
+  }
+  .dg-stat {
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--surface);
+  }
+  .dg-stat small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .dg-stat strong {
+    display: block;
+    margin: 8px 0 4px;
+    font-family: Manrope, Inter, sans-serif;
+    font-size: 30px;
+    letter-spacing: -.03em;
+  }
+  .dg-stat span { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .dg-block { margin-top: 30px; }
+  .dg-block h3 {
+    margin: 0 0 14px;
+    font-family: Manrope, Inter, sans-serif;
+    font-size: 20px;
+  }
+  .dg-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .dg-list li {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .dg-list li b {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  .dg-list li strong { display: block; margin-bottom: 3px; font-size: 15px; }
+  .dg-list li span { color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .dg-gap b { background: #fff1ee; color: #d4533f; }
+  .dg-plan b { background: #e9f8f6; color: #12907c; }
+  .dg-plan a { color: var(--blue); font-weight: 700; text-decoration: none; }
+  .dg-cta {
+    margin-top: 34px;
+    padding: 30px;
+    border-radius: 24px;
+    background: linear-gradient(150deg, var(--navy-900), var(--navy-800));
+    color: #fff;
+  }
+  .dg-cta h3 {
+    margin: 0 0 8px;
+    font-family: Manrope, Inter, sans-serif;
+    font-size: 24px;
+    letter-spacing: -.02em;
+  }
+  .dg-cta p { margin: 0 0 20px; color: rgba(255,255,255,.75); line-height: 1.7; }
+  .dg-cta-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .dg-cta label span {
+    display: block;
+    margin-bottom: 6px;
+    color: rgba(255,255,255,.7);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .dg-cta input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 12px;
+    background: rgba(255,255,255,.06);
+    color: #fff;
+  }
+  .dg-cta input::placeholder { color: rgba(255,255,255,.4); }
+  .dg-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .dg-cta .button-whats {
+    background: #25d366;
+    color: #06311b;
+    box-shadow: 0 14px 32px rgba(37, 211, 102, .25);
+    font-size: 14px;
+  }
+  .dg-cta .button-whats img { width: 20px; height: 20px; }
+  .dg-cta .dg-link-light {
+    color: rgba(255,255,255,.8);
+    font-weight: 700;
+    font-size: 14px;
+    background: none;
+    border: 0;
+    padding: 10px 6px;
+  }
+  .dg-restart {
+    display: block;
+    margin: 22px auto 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .dg-disclaimer { margin: 18px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
+
+  /* Como funciona */
+  .dg-how {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .dg-how article {
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: #fff;
+  }
+  .dg-how i {
+    color: var(--cyan);
+    font-style: normal;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: .12em;
+  }
+  .dg-how h3 { margin: 10px 0 8px; font-family: Manrope, Inter, sans-serif; font-size: 18px; }
+  .dg-how p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+  @media (max-width: 900px) {
+    .dg-hero { padding: 120px 0 110px; }
+    .dg-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .dg-stats { grid-template-columns: 1fr; }
+    .dg-how { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .dg-card { padding: 24px 18px; border-radius: 22px; }
+    .dg-result-head { grid-template-columns: 1fr; }
+    .dg-badge { width: 92px; height: 92px; border-radius: 22px; }
+    .dg-badge b { font-size: 36px; }
+    .dg-cta { padding: 24px 18px; }
+    .dg-cta-fields { grid-template-columns: 1fr; }
+    .dg-cta-actions .button { width: 100%; }
+    .dg-meter-labels { font-size: 10px; }
+  }
+  @media print {
+    #site-header, #site-footer, .whatsapp-float, .dg-hero, .dg-cta, .dg-restart, .dg-how-section { display: none !important; }
+    .dg-app { margin: 0; padding: 0; }
+    .dg-card { box-shadow: none; border: 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div id="site-header"></div>
+
+<main id="conteudo">
+
+<section class="dg-hero">
+  <div class="container dg-hero-grid">
+    <div>
+      <span class="eyebrow eyebrow-light">Diagnóstico gratuito · 2 minutos</span>
+      <h1>Em que nível está a operação da <span>sua empresa?</span></h1>
+      <p class="lead">
+        Responda 9 perguntas rápidas sobre como sua empresa organiza informações,
+        tarefas e números. No final, você recebe o seu nível, quanto tempo a equipe
+        está perdendo e o próximo passo para crescer sem aumentar o trabalho manual.
+      </p>
+      <ul class="dg-hero-points">
+        <li><b>1</b> Seu nível de 1 a 4, com o que ele significa na prática</li>
+        <li><b>2</b> Estimativa de horas por mês gastas em tarefas repetitivas</li>
+        <li><b>3</b> Os gargalos mais importantes e um plano em 3 passos</li>
+      </ul>
+      <a class="button button-light pulse-attention" href="#diagnostico" id="dgStart">
+        Começar o diagnóstico <span aria-hidden="true">→</span>
+      </a>
+      <small class="dg-note">Sem cadastro para ver o resultado. Nada é enviado sem você clicar.</small>
+    </div>
+
+    <div class="dg-ladder" aria-label="Os 4 níveis de operação">
+      <small>OS 4 NÍVEIS DE OPERAÇÃO</small>
+      <div class="dg-step lv4"><i>4</i><div><strong>Inteligente</strong><span>Automação, dados em tempo real e IA no processo</span></div></div>
+      <div class="dg-step lv3"><i>3</i><div><strong>Integrada</strong><span>Sistemas conversam e os números aparecem sozinhos</span></div></div>
+      <div class="dg-step lv2"><i>2</i><div><strong>Organizada</strong><span>Ferramentas em uso, mas com retrabalho entre elas</span></div></div>
+      <div class="dg-step lv1"><i>1</i><div><strong>Manual</strong><span>Papel, WhatsApp e planilhas soltas no dia a dia</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dg-app" id="diagnostico">
+  <div class="container">
+    <div class="dg-card">
+
+      <form class="dg-quiz" id="dgQuiz" novalidate>
+        <div class="dg-progress-top">
+          <span id="dgStepLabel">Pergunta 1 de 9</span>
+          <span id="dgPercent">0%</span>
+        </div>
+        <div class="dg-progress" aria-hidden="true"><i id="dgBar"></i></div>
+        <div id="dgQuestion" aria-live="polite"></div>
+        <div class="dg-nav">
+          <button class="dg-back" id="dgBack" type="button">← Voltar</button>
+          <button class="button button-primary dg-next" id="dgNext" type="submit" disabled>
+            Próxima <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="dg-result" id="dgResult" hidden tabindex="-1">
+        <div class="dg-result-head">
+          <div class="dg-badge" id="dgBadge"><div><small>NÍVEL</small><b id="dgLevelNum">1</b></div></div>
+          <div>
+            <span class="eyebrow">Seu resultado</span>
+            <h2 id="dgLevelTitle"></h2>
+            <p id="dgLevelText"></p>
+          </div>
+        </div>
+
+        <div class="dg-meter" id="dgMeter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="dg-meter-labels" id="dgMeterLabels"><span>1 · Manual</span><span>2 · Organizada</span><span>3 · Integrada</span><span>4 · Inteligente</span></div>
+
+        <div class="dg-stats">
+          <div class="dg-stat">
+            <small>Pontuação</small>
+            <strong id="dgScore">0/18</strong>
+            <span id="dgScoreText"></span>
+          </div>
+          <div class="dg-stat">
+            <small>Tempo em tarefas repetitivas</small>
+            <strong id="dgHours">0 h/mês</strong>
+            <span id="dgHoursText"></span>
+          </div>
+          <div class="dg-stat">
+            <small>Maior ganho imediato</small>
+            <strong id="dgFocus" style="font-size:20px;line-height:1.25"></strong>
+            <span id="dgFocusText"></span>
+          </div>
+        </div>
+
+        <div class="dg-block">
+          <h3>Onde sua empresa está perdendo tempo e dinheiro</h3>
+          <ul class="dg-list dg-gap" id="dgGaps"></ul>
+        </div>
+
+        <div class="dg-block">
+          <h3 id="dgPlanTitle">Plano para chegar ao próximo nível</h3>
+          <ul class="dg-list dg-plan" id="dgPlan"></ul>
+        </div>
+
+        <div class="dg-cta">
+          <h3>Quer transformar esse plano em resultado?</h3>
+          <p>
+            Envie seu diagnóstico para a Santana Tech. Respondemos pelo WhatsApp com uma
+            análise do seu caso e uma proposta de primeiro passo, sem compromisso.
+          </p>
+          <div class="dg-cta-fields">
+            <label><span>Seu nome</span><input autocomplete="name" id="dgName" placeholder="Como podemos te chamar?" type="text"/></label>
+            <label><span>Empresa</span><input autocomplete="organization" id="dgCompany" placeholder="Nome da empresa" type="text"/></label>
+          </div>
+          <div class="dg-cta-actions">
+            <a class="button button-whats" href="#" id="dgWhats" rel="noopener noreferrer" target="_blank">
+              <img alt="" src="/assets/whatsapp.png"/> Receber minha análise no WhatsApp
+            </a>
+            <button class="dg-link-light" id="dgEmail" type="button">Prefiro por e-mail</button>
+            <button class="dg-link-light" id="dgPrint" type="button">Salvar em PDF</button>
+          </div>
+        </div>
+
+        <button class="dg-restart" id="dgRestart" type="button">↺ Refazer o diagnóstico</button>
+        <p class="dg-disclaimer">
+          Resultado orientativo, calculado a partir das suas respostas. As horas são uma
+          estimativa e servem como ponto de partida para a conversa.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section section-light dg-how-section">
+  <div class="container">
+    <div class="section-heading centered">
+      <span class="eyebrow">Depois do diagnóstico</span>
+      <h2>Do resultado ao primeiro ganho, em etapas pequenas.</h2>
+      <p>Você não precisa de um projeto gigante para começar. O primeiro passo costuma ser o gargalo que mais consome tempo.</p>
+    </div>
+    <div class="dg-how">
+      <article><i>01 · CONVERSA</i><h3>Entendemos o seu caso</h3><p>Partimos das suas respostas para entender o processo, as ferramentas atuais e o que mais trava o dia a dia.</p></article>
+      <article><i>02 · PROPOSTA</i><h3>Escolhemos o primeiro módulo</h3><p>Uma automação, uma integração ou um sistema enxuto, com escopo, prazo e investimento definidos antes de começar.</p></article>
+      <article><i>03 · EVOLUÇÃO</i><h3>Subimos de nível com segurança</h3><p>Depois do primeiro ganho, a solução evolui por etapas, sem parar a operação.</p></article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+<a aria-label="Falar pelo WhatsApp" class="whatsapp-float" href="https://wa.me/5511956919990?text=Olá,%20vim%20pelo%20diagnóstico%20do%20site." rel="noopener noreferrer" target="_blank">
+<img alt="" src="/assets/whatsapp.png"/>
+</a>
+
+<script>
+(function () {
+  'use strict';
+
+  var WHATSAPP = '5511956919990';
+  var EMAIL = 'comercial@santanatechsp.com.br';
+
+  // ---------------------------------------------------------
+  // PERGUNTAS
+  // tipo "score": soma pontos (0 a 3) para o nível
+  // tipo "info": usado no perfil e na mensagem
+  // ---------------------------------------------------------
+  var QUESTIONS = [
+    {
+      id: 'segmento', type: 'info',
+      title: 'Qual é o segmento da sua empresa?',
+      help: 'Ajuda a ajustar o plano à sua realidade.',
+      options: [
+        { label: 'Comércio ou varejo', value: 'Comércio ou varejo' },
+        { label: 'Serviços (oficina, barbearia, clínica, escritório…)', value: 'Serviços' },
+        { label: 'Indústria, distribuição ou logística', value: 'Indústria/logística' },
+        { label: 'Comunicação, agência, clipping ou monitoramento de mídia', value: 'Comunicação/mídia' },
+        { label: 'Outro segmento', value: 'Outro' }
+      ]
+    },
+    {
+      id: 'pessoas', type: 'info',
+      title: 'Quantas pessoas fazem tarefas operacionais ou administrativas?',
+      help: 'Cadastros, pedidos, agendamentos, conferências, relatórios, atendimento.',
+      options: [
+        { label: 'Só eu', value: 1, text: '1 pessoa' },
+        { label: '2 a 3 pessoas', value: 2.5, text: '2 a 3 pessoas' },
+        { label: '4 a 10 pessoas', value: 6, text: '4 a 10 pessoas' },
+        { label: 'Mais de 10 pessoas', value: 12, text: 'mais de 10 pessoas' }
+      ]
+    },
+    {
+      id: 'controle', type: 'score',
+      title: 'Como vocês controlam pedidos, clientes e atendimentos hoje?',
+      options: [
+        { label: 'No papel, no WhatsApp ou de cabeça', score: 0 },
+        { label: 'Em planilhas (Excel ou Google Sheets)', score: 1 },
+        { label: 'Em um sistema pronto, que atende só em parte', score: 2 },
+        { label: 'Em um sistema que se encaixa no nosso processo', score: 3 }
+      ]
+    },
+    {
+      id: 'repetitivo', type: 'score',
+      title: 'Quanto tempo cada pessoa gasta por dia com tarefas repetitivas?',
+      help: 'Copiar dados, redigitar informações, conferir planilhas, montar relatórios.',
+      options: [
+        { label: 'Mais de 3 horas por dia', score: 0, hours: 3.5 },
+        { label: 'De 1 a 3 horas por dia', score: 1, hours: 2 },
+        { label: 'Menos de 1 hora por dia', score: 2, hours: 0.5 },
+        { label: 'Quase nada, o que é repetitivo já é automático', score: 3, hours: 0.1 }
+      ]
+    },
+    {
+      id: 'integracao', type: 'score',
+      title: 'As ferramentas da empresa conversam entre si?',
+      help: 'Por exemplo: site, loja, sistema, financeiro, planilhas, WhatsApp.',
+      options: [
+        { label: 'Quase não usamos ferramentas digitais', score: 0 },
+        { label: 'Não, a mesma informação é digitada em mais de um lugar', score: 1 },
+        { label: 'Em parte, exportamos e importamos arquivos', score: 2 },
+        { label: 'Sim, os dados passam de um sistema para o outro sozinhos', score: 3 }
+      ]
+    },
+    {
+      id: 'numeros', type: 'score',
+      title: 'Como você acompanha os números do negócio?',
+      help: 'Vendas, atendimentos, produtividade, custos, prazos.',
+      options: [
+        { label: 'Não acompanho com regularidade', score: 0 },
+        { label: 'Monto uma planilha no fim do mês', score: 1 },
+        { label: 'Tiro relatórios do sistema quando preciso', score: 2 },
+        { label: 'Tenho um painel atualizado automaticamente', score: 3 }
+      ]
+    },
+    {
+      id: 'falhas', type: 'score',
+      title: 'Quando algo dá errado (pedido esquecido, cadastro errado, prazo perdido), como vocês descobrem?',
+      options: [
+        { label: 'Geralmente quando o cliente reclama', score: 0 },
+        { label: 'Alguém percebe por acaso', score: 1 },
+        { label: 'Numa conferência que fazemos de tempos em tempos', score: 2 },
+        { label: 'O sistema avisa automaticamente', score: 3 }
+      ]
+    },
+    {
+      id: 'ia', type: 'score',
+      title: 'Como a empresa usa inteligência artificial hoje?',
+      options: [
+        { label: 'Não usamos', score: 0 },
+        { label: 'Uso pessoal, como o ChatGPT, para textos e dúvidas', score: 1 },
+        { label: 'Em alguma tarefa pontual do trabalho', score: 2 },
+        { label: 'Integrada a um processo, rodando todos os dias', score: 3 }
+      ]
+    },
+    {
+      id: 'dor', type: 'info',
+      title: 'Se você pudesse resolver uma coisa este mês, qual seria?',
+      options: [
+        { label: 'Parar de perder tempo com tarefas repetitivas', value: 'tempo' },
+        { label: 'Organizar informações de clientes, pedidos e atendimentos', value: 'organizacao' },
+        { label: 'Saber meus números sem montar planilhas', value: 'numeros' },
+        { label: 'Atender mais rápido, sem deixar cliente esperando', value: 'atendimento' },
+        { label: 'Usar IA de verdade no negócio', value: 'ia' }
+      ]
+    }
+  ];
+
+  var LEVELS = [
+    null,
+    {
+      name: 'Operação manual',
+      text: 'A empresa funciona graças ao esforço das pessoas, não dos processos. Informação espalhada em papel, WhatsApp e planilhas faz o crescimento virar mais trabalho, e não mais resultado.',
+      next: 'Organizar a base em um único lugar',
+      plan: [
+        { t: 'Centralizar cadastros, pedidos e atendimentos', d: 'Um sistema web simples, do jeito que a sua empresa trabalha, acessível no computador e no celular.', link: '/sistemas-personalizados/', linkText: 'Ver sistemas personalizados' },
+        { t: 'Automatizar o que mais se repete', d: 'Confirmações, lembretes e relatórios passam a ser gerados sem ninguém digitar de novo.' },
+        { t: 'Ver os números básicos todos os dias', d: 'Um painel com vendas, atendimentos e pendências, sem montar planilha.' }
+      ]
+    },
+    {
+      name: 'Operação organizada',
+      text: 'Já existem ferramentas, mas elas não conversam. A equipe vira a "ponte" entre sistemas e planilhas, redigitando dados. É aqui que a maior parte do tempo se perde sem ninguém perceber.',
+      next: 'Eliminar o retrabalho entre as ferramentas',
+      plan: [
+        { t: 'Conectar as ferramentas que vocês já usam', d: 'Integrações por API para os dados passarem de um sistema para o outro sozinhos.', link: '/integracao-api/', linkText: 'Ver integrações por API' },
+        { t: 'Automatizar conferências e avisos', d: 'Regras que detectam erros e pendências antes que virem reclamação.' },
+        { t: 'Um painel único de indicadores', d: 'Números atualizados automaticamente, sem esperar o fim do mês.' }
+      ]
+    },
+    {
+      name: 'Operação integrada',
+      text: 'Sua empresa já tem uma base sólida: dados conectados e números disponíveis. O próximo salto é usar automação e inteligência artificial para ganhar escala sem crescer a equipe na mesma proporção.',
+      next: 'Ganhar escala com automação e IA',
+      plan: [
+        { t: 'Colocar IA nas tarefas de leitura e análise', d: 'Classificação, resumos, extração de dados de documentos e triagem de atendimentos.', link: '/solucoes-com-inteligencia-artificial/', linkText: 'Ver soluções com IA' },
+        { t: 'Alertas em tempo real', d: 'O sistema avisa quando algo foge do padrão, em vez de depender de conferência.' },
+        { t: 'Indicadores que orientam decisões', d: 'Dashboards com tendências e comparativos, não só totais.' }
+      ]
+    },
+    {
+      name: 'Operação inteligente',
+      text: 'Você está à frente da maioria das empresas: processos digitais, integrados e com IA. O ganho agora vem de otimizar custo, desempenho e criar produtos ou serviços novos em cima dos seus dados.',
+      next: 'Otimizar e criar novas fontes de receita',
+      plan: [
+        { t: 'Arquitetura em nuvem eficiente', d: 'Revisão de custos, filas, processamento assíncrono e monitoramento na AWS.', link: '/aplicacoes-aws/', linkText: 'Ver aplicações AWS' },
+        { t: 'Assistentes com os dados da empresa', d: 'IA generativa que responde com base nos seus documentos e sistemas, com permissões.' },
+        { t: 'Transformar a operação em produto', d: 'Plataformas, APIs ou relatórios que podem ser oferecidos aos seus próprios clientes.' }
+      ]
+    }
+  ];
+
+  var GAPS = {
+    controle: { t: 'Informação espalhada', d: 'Pedidos, clientes e combinados ficam em papel, conversas e planilhas. Isso gera esquecimentos, retrabalho e dependência de quem "sabe onde está".' },
+    repetitivo: { t: 'Horas da equipe em trabalho repetitivo', d: '' },
+    integracao: { t: 'Dados digitados mais de uma vez', d: 'Cada redigitação é tempo perdido e uma chance de erro. Integrar as ferramentas costuma ser o ganho mais rápido.' },
+    numeros: { t: 'Decisões sem números atualizados', d: 'Sem acompanhar os números, problemas e oportunidades só aparecem quando já custaram caro.' },
+    falhas: { t: 'Erros descobertos tarde demais', d: 'Quando o cliente é quem avisa, o prejuízo já aconteceu. Alertas automáticos protegem receita e reputação.' },
+    ia: { t: 'IA ainda fora do processo', d: 'Tarefas de leitura, classificação, resumo e resposta ainda são manuais. Hoje elas podem ser feitas por IA com revisão humana.' }
+  };
+
+  var FOCUS = {
+    tempo: ['Automação de tarefas', 'Começar pelas tarefas repetitivas que mais consomem horas.'],
+    organizacao: ['Sistema central', 'Reunir clientes, pedidos e atendimentos em um só lugar.'],
+    numeros: ['Painel de indicadores', 'Números atualizados sozinhos, sem planilha.'],
+    atendimento: ['Atendimento ágil', 'Fluxos e avisos automáticos para responder mais rápido.'],
+    ia: ['IA no processo', 'Aplicar IA em uma tarefa real, com resultado mensurável.']
+  };
+
+  // ---------------------------------------------------------
+  // ESTADO E ELEMENTOS
+  // ---------------------------------------------------------
+  var answers = {};
+  var current = 0;
+  var lastResult = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var quiz = $('dgQuiz');
+  var box = $('dgQuestion');
+  var btnNext = $('dgNext');
+  var btnBack = $('dgBack');
+  var result = $('dgResult');
+
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function render() {
+    var q = QUESTIONS[current];
+    var total = QUESTIONS.length;
+    var html = '<fieldset class="dg-question"><legend>' + esc(q.title) + '</legend>';
+    html += q.help ? '<p class="dg-help">' + esc(q.help) + '</p>' : '<p class="dg-help">Escolha a opção mais próxima da sua realidade.</p>';
+    html += '<div class="dg-options" role="radiogroup">';
+    q.options.forEach(function (o, i) {
+      var checked = answers[q.id] === i ? ' checked' : '';
+      html += '<label class="dg-option"><input type="radio" name="dg_' + q.id + '" value="' + i + '"' + checked + '>' +
+              '<span class="dg-radio"></span><span class="txt">' + esc(o.label) + '</span></label>';
+    });
+    html += '</div></fieldset>';
+    box.innerHTML = html;
+
+    $('dgStepLabel').textContent = 'Pergunta ' + (current + 1) + ' de ' + total;
+    var pct = Math.round((current / total) * 100);
+    $('dgPercent').textContent = pct + '%';
+    $('dgBar').style.width = pct + '%';
+    btnBack.disabled = current === 0;
+    btnNext.disabled = answers[q.id] === undefined;
+    btnNext.firstChild.nodeValue = current === total - 1 ? 'Ver meu resultado ' : 'Próxima ';
+
+    box.querySelectorAll('input').forEach(function (input) {
+      input.addEventListener('change', function () {
+        answers[q.id] = Number(input.value);
+        btnNext.disabled = false;
+        if (current === 0 && Object.keys(answers).length === 1) track('diagnostico_inicio');
+        // avança sozinho para deixar o fluxo rápido
+        setTimeout(function () { if (QUESTIONS[current].id === q.id) next(); }, 260);
+      });
+    });
+  }
+
+  function next() {
+    var q = QUESTIONS[current];
+    if (answers[q.id] === undefined) return;
+    if (current < QUESTIONS.length - 1) {
+      current++;
+      render();
+      var first = box.querySelector('input:checked') || box.querySelector('input');
+      if (first) first.focus({ preventScroll: true });
+    } else {
+      showResult();
+    }
+  }
+
+  function opt(id) {
+    var q = QUESTIONS.filter(function (x) { return x.id === id; })[0];
+    return q.options[answers[id]];
+  }
+
+  function compute() {
+    var score = 0;
+    var scoreQs = QUESTIONS.filter(function (q) { return q.type === 'score'; });
+    scoreQs.forEach(function (q) { score += q.options[answers[q.id]].score; });
+    var max = scoreQs.length * 3;
+    var level = score <= 4 ? 1 : score <= 9 ? 2 : score <= 14 ? 3 : 4;
+
+    var pessoas = opt('pessoas').value;
+    var horasDia = opt('repetitivo').hours;
+    var horasMes = Math.round(horasDia * pessoas * 22);
+
+    var gaps = scoreQs
+      .map(function (q) { return { id: q.id, s: q.options[answers[q.id]].score }; })
+      .filter(function (g) { return g.s <= 1; })
+      .sort(function (a, b) { return a.s - b.s; })
+      .slice(0, 3);
+
+    return {
+      score: score, max: max, level: level, horasMes: horasMes,
+      pessoasTxt: opt('pessoas').text, segmento: opt('segmento').value,
+      dor: opt('dor').value, dorTxt: opt('dor').label, gaps: gaps
+    };
+  }
+
+  function showResult() {
+    var r = compute();
+    lastResult = r;
+    var L = LEVELS[r.level];
+
+    $('dgLevelNum').textContent = r.level;
+    $('dgBadge').className = 'dg-badge lv' + r.level + '-bg';
+    $('dgLevelTitle').textContent = 'Nível ' + r.level + ': ' + L.name;
+    $('dgLevelText').textContent = L.text;
+
+    var bars = $('dgMeter').children;
+    var labels = $('dgMeterLabels').children;
+    for (var i = 0; i < 4; i++) {
+      bars[i].className = i < r.level ? 'lv' + r.level + '-bg' : '';
+      labels[i].className = i === r.level - 1 ? 'on' : '';
+    }
+
+    $('dgScore').textContent = r.score + '/' + r.max;
+    $('dgScoreText').textContent = r.level < 4
+      ? 'Próximo nível: ' + LEVELS[r.level + 1].name.replace('Operação ', '') + '.'
+      : 'Você está no nível mais alto da escala.';
+
+    $('dgHours').textContent = '≈ ' + r.horasMes.toLocaleString('pt-BR') + ' h/mês';
+    var dias = Math.round(r.horasMes / 8);
+    $('dgHoursText').textContent = r.horasMes >= 8
+      ? 'Somando ' + r.pessoasTxt + ', são cerca de ' + dias + ' dias de trabalho por mês em tarefas que podem ser automatizadas.'
+      : 'Pouco tempo em tarefas repetitivas. Ótimo sinal.';
+
+    var f = FOCUS[r.dor];
+    $('dgFocus').textContent = f[0];
+    $('dgFocusText').textContent = f[1];
+
+    var gapsHtml = '';
+    if (!r.gaps.length) {
+      gapsHtml = '<li><b>✓</b><div><strong>Nenhum gargalo crítico</strong><span>Sua operação já está bem estruturada. O ganho agora vem de otimização e de novas soluções com IA.</span></div></li>';
+    }
+    r.gaps.forEach(function (g) {
+      var G = GAPS[g.id];
+      var d = G.d;
+      if (g.id === 'repetitivo') {
+        d = 'Cerca de ' + r.horasMes.toLocaleString('pt-BR') + ' horas por mês da equipe vão para copiar, conferir e redigitar. Esse tempo poderia ir para vendas e atendimento.';
+      }
+      gapsHtml += '<li><b>!</b><div><strong>' + esc(G.t) + '</strong><span>' + esc(d) + '</span></div></li>';
+    });
+    $('dgGaps').innerHTML = gapsHtml;
+
+    $('dgPlanTitle').textContent = r.level < 4
+      ? 'Plano para chegar ao nível ' + (r.level + 1) + ': ' + L.next.toLowerCase()
+      : 'Plano para continuar evoluindo: ' + L.next.toLowerCase();
+
+    var plan = L.plan.slice();
+    if (r.segmento === 'Comunicação/mídia') {
+      plan = plan.slice(0, 2).concat([{
+        t: 'Inteligência de mídia para a sua operação',
+        d: 'Captura de rádio, TV e web, IA para classificar e resumir conteúdos e painéis de reputação para os seus clientes.',
+        link: '/analise-de-reputacao/', linkText: 'Ver análise de reputação'
+      }]);
+    }
+    $('dgPlan').innerHTML = plan.map(function (p, i) {
+      return '<li><b>' + (i + 1) + '</b><div><strong>' + esc(p.t) + '</strong><span>' + esc(p.d) +
+        (p.link ? ' <a href="' + p.link + '">' + esc(p.linkText) + ' →</a>' : '') + '</span></div></li>';
+    }).join('');
+
+    updateWhatsLink();
+
+    quiz.hidden = true;
+    result.hidden = false;
+    $('dgBar').style.width = '100%';
+    result.focus({ preventScroll: true });
+    $('diagnostico').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    track('diagnostico_concluido', { nivel: r.level, pontuacao: r.score, segmento: r.segmento, dor: r.dor });
+  }
+
+  function message() {
+    var r = lastResult;
+    if (!r) return '';
+    var nome = $('dgName').value.trim();
+    var empresa = $('dgCompany').value.trim();
+    var linhas = [
+      'Olá! Fiz o diagnóstico no site da Santana Tech.',
+      '',
+      nome ? 'Nome: ' + nome : null,
+      empresa ? 'Empresa: ' + empresa : null,
+      'Segmento: ' + r.segmento,
+      'Resultado: Nível ' + r.level + ' (' + LEVELS[r.level].name + '), ' + r.score + '/' + r.max + ' pontos',
+      'Tempo estimado em tarefas repetitivas: cerca de ' + r.horasMes + ' h/mês (' + r.pessoasTxt + ')',
+      'O que quero resolver primeiro: ' + r.dorTxt,
+      '',
+      'Gostaria de receber a análise e uma proposta de primeiro passo.'
+    ];
+    return linhas.filter(function (l) { return l !== null; }).join('\n');
+  }
+
+  function updateWhatsLink() {
+    $('dgWhats').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
+  }
+
+  // ---------------------------------------------------------
+  // EVENTOS
+  // ---------------------------------------------------------
+  quiz.addEventListener('submit', function (e) { e.preventDefault(); next(); });
+  btnBack.addEventListener('click', function () {
+    if (current > 0) { current--; render(); }
+  });
+  $('dgName').addEventListener('input', updateWhatsLink);
+  $('dgCompany').addEventListener('input', updateWhatsLink);
+  $('dgWhats').addEventListener('click', function () {
+    updateWhatsLink();
+    track('diagnostico_whatsapp', { nivel: lastResult && lastResult.level });
+  });
+  $('dgEmail').addEventListener('click', function () {
+    track('diagnostico_email', { nivel: lastResult && lastResult.level });
+    window.location.href = 'mailto:' + EMAIL +
+      '?subject=' + encodeURIComponent('Diagnóstico do site: Nível ' + lastResult.level) +
+      '&body=' + encodeURIComponent(message());
+  });
+  $('dgPrint').addEventListener('click', function () {
+    track('diagnostico_pdf', { nivel: lastResult && lastResult.level });
+    window.print();
+  });
+  $('dgRestart').addEventListener('click', function () {
+    answers = {}; current = 0; lastResult = null;
+    result.hidden = true; quiz.hidden = false;
+    render();
+    $('diagnostico').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('dgStart').addEventListener('click', function () { track('diagnostico_cta_hero'); });
+
+  render();
+})();
+</script>
+<script src="/js/components.js"></script>
+</body>
+</html>

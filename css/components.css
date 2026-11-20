@@ -342,3 +342,42 @@
     flex-direction: column;
   }
 }
+
+
+/* Link do diagnóstico gratuito no menu */
+.global-desktop-nav a.global-diagnostic-link,
+.global-mobile-nav a.global-diagnostic-link {
+  color: #12907c;
+  font-weight: 800;
+}
+
+/* Evita rolagem horizontal do cabeçalho em telas médias */
+@media (max-width: 1460px) and (min-width: 981px) {
+  .global-header-inner {
+    gap: 16px;
+  }
+
+  .global-desktop-nav {
+    gap: 14px;
+  }
+
+  .global-desktop-nav a[href="/#contato"] {
+    display: none;
+  }
+}
+
+@media (max-width: 1300px) and (min-width: 981px) {
+  .global-desktop-nav a[href="/sobre/"] {
+    display: none;
+  }
+
+  .global-header-cta span {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 1160px) and (min-width: 981px) {
+  .global-desktop-nav a[href="/projetos/"] {
+    display: none;
+  }
+}

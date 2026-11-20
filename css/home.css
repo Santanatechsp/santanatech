@@ -2051,3 +2051,174 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   NÍVEIS DE OPERAÇÃO + DIAGNÓSTICO (home)
+   ========================================================= */
+
+.hero-diagnostic-note {
+  margin: 14px 0 0;
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.levels-section {
+  background: #fff;
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.level-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.level-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.level-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--level-color);
+}
+
+.level-1 { --level-color: #ff8a7a; }
+.level-2 { --level-color: var(--orange); }
+.level-3 { --level-color: var(--cyan); }
+.level-4 { --level-color: var(--green); }
+
+.level-card header {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.level-card header i {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--level-color);
+  color: var(--navy-950);
+  font-family: Manrope, Inter, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.level-card header small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.level-card h3 {
+  margin: 2px 0 0;
+  font-family: Manrope, Inter, sans-serif;
+  font-size: 21px;
+}
+
+.level-card p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.level-card p strong {
+  color: var(--ink);
+}
+
+.level-card .level-sign {
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.level-next {
+  margin-bottom: 6px;
+  color: #168b9b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.level-card a {
+  margin-top: auto;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.levels-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+  padding: 24px 28px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.levels-cta strong {
+  display: block;
+  font-family: Manrope, Inter, sans-serif;
+  font-size: 19px;
+}
+
+.levels-cta span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button-outline-light {
+  border: 1px solid rgba(255, 255, 255, .35);
+  color: #fff;
+}
+
+@media (max-width: 1120px) {
+  .levels-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .levels-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .levels-cta {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
