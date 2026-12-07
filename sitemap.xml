@@ -1,55 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- Página principal -->
   <url>
     <loc>https://santanatechsp.com.br/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>1.0</priority>
   </url>
-
-  <!-- Diagnóstico gratuito -->
-  <url>
-    <loc>https://santanatechsp.com.br/diagnostico/</loc>
-  </url>
-
-  <!-- Serviços principais -->
-  <url>
-    <loc>https://santanatechsp.com.br/sistemas-personalizados/</loc>
-  </url>
-
-  <url>
-    <loc>https://santanatechsp.com.br/solucoes-com-inteligencia-artificial/</loc>
-  </url>
-
-  <url>
-    <loc>https://santanatechsp.com.br/aplicacoes-aws/</loc>
-  </url>
-
-  <url>
-    <loc>https://santanatechsp.com.br/integracao-api/</loc>
-  </url>
-
   <url>
     <loc>https://santanatechsp.com.br/sites/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
   </url>
-
+  <url>
+    <loc>https://santanatechsp.com.br/sistemas-personalizados/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://santanatechsp.com.br/solucoes-com-inteligencia-artificial/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+  </url>
   <url>
     <loc>https://santanatechsp.com.br/dados-e-dashboards/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
   </url>
-
-  <!-- Projetos e institucional -->
-
+  <url>
+    <loc>https://santanatechsp.com.br/integracao-api/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://santanatechsp.com.br/aplicacoes-aws/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://santanatechsp.com.br/diagnostico/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://santanatechsp.com.br/projetos/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
   </url>
-
   <url>
-    <loc>https://santanatechsp.com.br/extras/</loc>
+    <loc>https://santanatechsp.com.br/sobre/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
   </url>
-
-  <url>
-  <loc>https://santanatechsp.com.br/sobre/</loc>
-</url>
-  
-
 </urlset>

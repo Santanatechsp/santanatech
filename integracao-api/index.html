@@ -1,79 +1,239 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Integração de Sistemas e APIs para Empresas | Santana Tech</title>
-<meta content="Integração de sistemas e APIs com webhooks, filas, bancos de dados, ERPs, CRMs e processamento em lote para automatizar a troca segura de informações." name="description"/>
-<meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
-<meta content="Santana Tech" name="author"/>
-<meta content="Santana Tech" name="application-name"/>
-<meta content="#071b2d" name="theme-color"/>
-<link href="https://santanatechsp.com.br/integracao-api/" rel="canonical"/>
-<link href="/assets/favicon.png" rel="icon" type="image/png"/>
-<link href="/assets/favicon.png" rel="apple-touch-icon"/>
-<meta content="website" property="og:type"/>
-<meta content="pt_BR" property="og:locale"/>
-<meta content="Santana Tech" property="og:site_name"/>
-<meta content="Integração de Sistemas e APIs para Empresas | Santana Tech" property="og:title"/>
-<meta content="Conectamos sistemas, APIs, ERPs, CRMs, bancos de dados, filas e serviços de inteligência artificial." property="og:description"/>
-<meta content="https://santanatechsp.com.br/integracao-api/" property="og:url"/>
-<meta content="https://santanatechsp.com.br/assets/capa-santana-tech.jpg" property="og:image"/>
-<meta content="https://santanatechsp.com.br/assets/capa-santana-tech.jpg" property="og:image:secure_url"/>
-<meta content="image/jpeg" property="og:image:type"/>
-<meta content="1200" property="og:image:width"/>
-<meta content="630" property="og:image:height"/>
-<meta content="Integração de Sistemas e APIs — Santana Tech" property="og:image:alt"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="Integração de Sistemas e APIs para Empresas | Santana Tech" name="twitter:title"/>
-<meta content="Conectamos sistemas, APIs, ERPs, CRMs, bancos de dados, filas e serviços de inteligência artificial." name="twitter:description"/>
-<meta content="https://santanatechsp.com.br/assets/capa-santana-tech.jpg" name="twitter:image"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="/css/solution.css" rel="stylesheet"/>
+<meta name="description" content="Integração de sistemas via API: conecte ERP, CRM, loja virtual, planilhas, WhatsApp e bancos de dados para acabar com a digitação duplicada e os erros manuais.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://santanatechsp.com.br/integracao-api/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<meta name="theme-color" content="#0098c8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Santana Tech">
+<meta property="og:title" content="Integração de Sistemas e APIs para Empresas | Santana Tech">
+<meta property="og:description" content="Integração de sistemas via API: conecte ERP, CRM, loja virtual, planilhas, WhatsApp e bancos de dados para acabar com a digitação duplicada e os erros manuais.">
+<meta property="og:url" content="https://santanatechsp.com.br/integracao-api/">
+<meta property="og:image" content="https://santanatechsp.com.br/assets/capa-santana-tech.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Integração de Sistemas e APIs para Empresas | Santana Tech">
+<meta name="twitter:description" content="Integração de sistemas via API: conecte ERP, CRM, loja virtual, planilhas, WhatsApp e bancos de dados para acabar com a digitação duplicada e os erros manuais.">
+<meta name="twitter:image" content="https://santanatechsp.com.br/assets/capa-santana-tech.jpg">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://santanatechsp.com.br/#organization",
+      "name": "Santana Tech",
+      "url": "https://santanatechsp.com.br/",
+      "logo": "https://santanatechsp.com.br/assets/logo.png",
+      "image": "https://santanatechsp.com.br/assets/capa-santana-tech.jpg",
+      "description": "Criação de sites, desenvolvimento de sistemas personalizados, automação com inteligência artificial, integração de sistemas e dashboards para empresas.",
+      "email": "comercial@santanatechsp.com.br",
+      "telephone": "+55-11-95691-9990",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "São Paulo",
+        "addressRegion": "SP",
+        "addressCountry": "BR"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "São Paulo"
+        },
+        {
+          "@type": "Country",
+          "name": "Brasil"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/santana-tech",
+        "https://www.instagram.com/santanatechsp/"
+      ],
+      "foundingDate": "2024"
+    },
+    {
       "@type": "Service",
-      "@id": "https://santanatechsp.com.br/integracao-api/#service",
-      "name": "Integração de Sistemas e APIs",
-      "url": "https://santanatechsp.com.br/integracao-api/",
-      "description": "Integração de sistemas e APIs com webhooks, filas, bancos de dados, ERPs, CRMs e processamento em lote para automatizar a troca segura de informações.",
-      "inLanguage": "pt-BR",
+      "@id": "https://santanatechsp.com.br/integracao-api/#servico",
+      "name": "Integração de sistemas",
       "serviceType": "Integração de sistemas e APIs",
+      "description": "Integração de sistemas via API: conecte ERP, CRM, loja virtual, planilhas, WhatsApp e bancos de dados para acabar com a digitação duplicada e os erros manuais.",
+      "url": "https://santanatechsp.com.br/integracao-api/",
       "provider": {
         "@id": "https://santanatechsp.com.br/#organization"
       },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Brasil"
-      },
-      "audience": {
-        "@type": "BusinessAudience",
-        "audienceType": "Empresas"
-      }
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "São Paulo"
+        },
+        {
+          "@type": "Country",
+          "name": "Brasil"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://santanatechsp.com.br/integracao-api/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Página inicial",
+          "name": "Início",
           "item": "https://santanatechsp.com.br/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Integração de Sistemas e APIs",
+          "name": "Integração de sistemas",
           "item": "https://santanatechsp.com.br/integracao-api/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que é integração de sistemas via API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É fazer dois ou mais programas trocarem informações automaticamente. A API é o caminho que permite essa conversa entre eles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso trocar meu sistema atual?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. A ideia é justamente aproveitar os sistemas que você já usa e fazer eles conversarem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais sistemas vocês integram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ERPs, CRMs, lojas virtuais, marketplaces, planilhas, WhatsApp, e-mail, bancos de dados e qualquer sistema que ofereça API ou exportação de dados."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto custa uma integração?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de quantos sistemas e informações serão conectados. O orçamento é fechado antes de começar."
+          }
         }
       ]
     }
   ]
 }
-  </script>
-<link href="/css/components.css" rel="stylesheet"/></head><body><div id="site-header"></div><main><section class="sp-hero"><div class="container sp-hero-grid"><div><span class="sp-eyebrow">Santana Tech • Solução especializada</span><h1>Conecte seus sistemas e acabe com a digitação duplicada<span>.</span></h1><p>ERP, CRM, planilhas, lojas virtuais, WhatsApp e bancos de dados conversando entre si por APIs, webhooks e rotinas automáticas, sem trocar o sistema que você já usa.</p><div class="sp-actions"><a class="sp-btn primary pulse-attention" href="#contato">Falar sobre o projeto</a><a class="sp-btn secondary pulse-attention" href="/projetos/">VER PROJETOS</a></div></div><div class="sp-visual"><small>ARQUITETURA DA SOLUÇÃO</small><h3>Integrações e APIs</h3><div class="sp-flow"><div>01 • Entrada e integração de dados</div><div>02 • Regras, processamento e inteligência artificial</div><div>03 • Validação, organização e armazenamento</div><div>04 • API, relatório, painel ou automação</div></div></div></div></section><section class="sp-section sp-soft"><div class="container"><div class="sp-heading center"><span class="sp-eyebrow">Funcionalidades</span><h2>Uma solução adaptada à realidade da sua operação.</h2><p>O projeto pode começar por um módulo, piloto ou integração e evoluir para uma plataforma completa.</p></div><div class="sp-grid"><article class="sp-card"><span>RECURSO</span><h3>API REST</h3><p>Solução configurada conforme regras, integrações, volume e objetivos da operação.</p></article><article class="sp-card"><span>RECURSO</span><h3>Webhooks</h3><p>Solução configurada conforme regras, integrações, volume e objetivos da operação.</p></article><article class="sp-card"><span>RECURSO</span><h3>Processamento assíncrono</h3><p>Solução configurada conforme regras, integrações, volume e objetivos da operação.</p></article><article class="sp-card"><span>RECURSO</span><h3>Retorno estruturado</h3><p>Solução configurada conforme regras, integrações, volume e objetivos da operação.</p></article><article class="sp-card"><span>RECURSO</span><h3>Logs e rastreabilidade</h3><p>Solução configurada conforme regras, integrações, volume e objetivos da operação.</p></article><article class="sp-card"><span>RECURSO</span><h3>Escala por volume</h3><p>Solução configurada conforme regras, integrações, volume e objetivos da operação.</p></article></div></div></section><section class="sp-section"><div class="container"><div class="sp-heading"><span class="sp-eyebrow">Como desenvolvemos</span><h2>Do diagnóstico à evolução contínua.</h2></div><div class="sp-process"><article><i>01</i><h3>Diagnóstico</h3><p>Entendimento do processo, dados, usuários e objetivo comercial.</p></article><article><i>02</i><h3>Arquitetura</h3><p>Definição de escopo, integrações, segurança e tecnologia.</p></article><article><i>03</i><h3>Desenvolvimento</h3><p>Entregas progressivas, validação e homologação.</p></article><article><i>04</i><h3>Suporte</h3><p>Implantação, monitoramento, correções e novas evoluções.</p></article></div></div></section><section class="sp-section sp-soft"><div class="container"><div class="sp-heading"><span class="sp-eyebrow">Outras especialidades</span><h2>Conheça soluções relacionadas.</h2></div><div class="sp-links"><a href="/sites/"><span>Sites e Landing Pages</span><b>→</b></a><a href="/sistemas-personalizados/"><span>Sistemas Personalizados</span><b>→</b></a><a href="/solucoes-com-inteligencia-artificial/"><span>Soluções com Inteligência Artificial</span><b>→</b></a><a href="/integracao-api/"><span>Integrações e APIs</span><b>→</b></a><a href="/dados-e-dashboards/"><span>Dados, Análises e Dashboards</span><b>→</b></a><a href="/aplicacoes-aws/"><span>Aplicações AWS</span><b>→</b></a></div></div></section><section class="sp-contact" id="contato"><div class="container sp-contact-grid"><div><h2>Vamos avaliar seu projeto?</h2><p>Conte como funciona sua operação e qual resultado você deseja alcançar.</p></div><a class="sp-btn secondary pulse-attention" href="https://wa.me/5511956919990?text=Olá,%20gostaria%20de%20conversar%20sobre%20integra%C3%A7%C3%A3o%20de%20sistemas%20e%20APIs." rel="noopener noreferrer" target="_blank">Falar pelo WhatsApp</a></div></section></main><div id="site-footer"></div><script src="/js/components.js"></script></body></html>
+</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div id="site-header"></div>
+<main id="conteudo">
+<section class="topo">
+  <div class="container topo-grid">
+    <div>
+      <nav class="trilha" aria-label="Você está em"><a href="/">Início</a> › <a href="/#servicos">Serviços</a> › Integração de sistemas</nav>
+      <span class="etiqueta">Integração de sistemas e APIs</span>
+      <h1>Integração de sistemas: seus programas trocando informação sozinhos</h1>
+      <p class="lead">Conectamos os programas que a sua empresa já usa, como ERP, CRM, loja virtual, planilhas e WhatsApp, para que as informações passem de um para o outro automaticamente, sem digitação duplicada e sem erro.</p>
+      <div class="acoes">
+        <a class="btn btn-azul" href="https://wa.me/5511956919990?text=Ol%C3%A1%2C%20quero%20integrar%20os%20sistemas%20da%20minha%20empresa." target="_blank" rel="noopener noreferrer"><img src="/assets/whatsapp-branco.png" alt="" width="20" height="20">Pedir orçamento no WhatsApp</a>
+        <a class="btn btn-contorno" href="#como-funciona">Como funciona</a>
+      </div>
+      <ul class="checks"><li>Sem trocar o sistema atual</li><li>Fim da digitação duplicada</li><li>Dados sempre atualizados</li></ul>
+    </div>
+    <div class="caixa-topo">
+      <strong>Como funciona</strong>
+      <ol><li>Levantamento</li><li>Proposta</li><li>Desenvolvimento</li><li>Acompanhamento</li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-clara">
+  <div class="container">
+    <div class="titulo">
+      <span class="etiqueta">Isso é para você?</span>
+      <h2>Se alguma dessas situações acontece na sua empresa, podemos ajudar.</h2>
+    </div>
+    <ul class="dores"><li>Alguém copia pedidos da loja virtual para o sistema na mão.</li><li>O estoque do site não bate com o estoque real.</li><li>Os leads do site ficam parados no e-mail e ninguém responde a tempo.</li><li>Cada sistema tem uma versão diferente dos dados do cliente.</li></ul>
+    <p class="dores-fim">A boa notícia: <span>isso tem solução, e mais rápido do que parece.</span></p>
+  </div>
+</section>
+
+<section class="secao itens">
+  <div class="container">
+    <div class="titulo">
+      <span class="etiqueta">O que fazemos</span>
+      <h2>O que você recebe</h2>
+    </div>
+    <div class="grade"><div class="cartao"><h3>ERP e sistemas de gestão</h3><p>Pedidos, clientes, estoque e financeiro sincronizados automaticamente.</p></div><div class="cartao"><h3>Loja virtual e marketplaces</h3><p>Pedidos e estoque conectados com o seu sistema de gestão.</p></div><div class="cartao"><h3>CRM e leads</h3><p>Contatos do site e das redes sociais caindo direto no CRM ou na planilha.</p></div><div class="cartao"><h3>WhatsApp e e-mail</h3><p>Avisos automáticos para clientes e equipe quando algo acontece.</p></div><div class="cartao"><h3>Criação de APIs</h3><p>Desenvolvemos APIs para seu sistema conversar com parceiros e fornecedores.</p></div><div class="cartao"><h3>Monitoramento</h3><p>Registro de tudo que foi enviado e alerta quando alguma integração falha.</p></div></div>
+  </div>
+</section>
+
+<section class="secao secao-clara" id="como-funciona">
+  <div class="container">
+    <div class="titulo">
+      <span class="etiqueta">Passo a passo</span>
+      <h2>Simples do começo ao fim</h2>
+    </div>
+    <div class="passos"><div class="passo"><i>1</i><h3>Levantamento</h3><p>Listamos os sistemas e as informações que precisam ser conectadas.</p></div><div class="passo"><i>2</i><h3>Proposta</h3><p>Você recebe o plano da integração com prazo e preço fechado.</p></div><div class="passo"><i>3</i><h3>Desenvolvimento</h3><p>Construímos e testamos com dados reais.</p></div><div class="passo"><i>4</i><h3>Acompanhamento</h3><p>Monitoramos para garantir que tudo continue funcionando.</p></div></div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container">
+    <div class="titulo centro">
+      <span class="etiqueta">Dúvidas frequentes</span>
+      <h2>Perguntas sobre integração de sistemas</h2>
+    </div>
+    <div class="faq">
+<details><summary>O que é integração de sistemas via API?</summary><p>É fazer dois ou mais programas trocarem informações automaticamente. A API é o caminho que permite essa conversa entre eles.</p></details>
+<details><summary>Preciso trocar meu sistema atual?</summary><p>Não. A ideia é justamente aproveitar os sistemas que você já usa e fazer eles conversarem.</p></details>
+<details><summary>Quais sistemas vocês integram?</summary><p>ERPs, CRMs, lojas virtuais, marketplaces, planilhas, WhatsApp, e-mail, bancos de dados e qualquer sistema que ofereça API ou exportação de dados.</p></details>
+<details><summary>Quanto custa uma integração?</summary><p>Depende de quantos sistemas e informações serão conectados. O orçamento é fechado antes de começar.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="chamada">
+  <div class="container chamada-grid">
+    <div>
+      <h2>Chega de digitar a mesma coisa duas vezes.</h2>
+      <p>Conte quais sistemas você usa e mostramos como conectar.</p>
+    </div>
+    <a class="btn btn-preto" href="https://wa.me/5511956919990?text=Ol%C3%A1%2C%20quero%20integrar%20os%20sistemas%20da%20minha%20empresa." target="_blank" rel="noopener noreferrer">Falar no WhatsApp agora</a>
+  </div>
+</section>
+
+<section class="secao secao-clara">
+  <div class="container">
+    <div class="titulo">
+      <span class="etiqueta">Outros serviços</span>
+      <h2>Veja também</h2>
+    </div>
+    <div class="links-servicos"><a href="/sites/">Criação de sites <span aria-hidden="true">→</span></a><a href="/sistemas-personalizados/">Sistemas sob medida <span aria-hidden="true">→</span></a><a href="/solucoes-com-inteligencia-artificial/">Automação com IA e WhatsApp <span aria-hidden="true">→</span></a><a href="/dados-e-dashboards/">Dados e dashboards <span aria-hidden="true">→</span></a><a href="/aplicacoes-aws/">Nuvem AWS <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="/js/components.js"></script>
+</body>
+</html>

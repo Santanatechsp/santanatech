@@ -122,6 +122,37 @@ document.head.appendChild(googleAnalyticsScript);
       });
   }
 
+  function initializeServicesMenu() {
+    const wrap = document.getElementById('stServicos');
+    const btn = document.getElementById('stServicosBtn');
+
+    if (!wrap || !btn) {
+      return;
+    }
+
+    function setOpen(open) {
+      wrap.classList.toggle('aberto', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    btn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      setOpen(!wrap.classList.contains('aberto'));
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!wrap.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    });
+  }
+
   function markCurrentPage() {
     let currentPath =
       window.location.pathname;
@@ -174,6 +205,7 @@ document.head.appendChild(googleAnalyticsScript);
     ]);
 
     initializeMobileMenu();
+    initializeServicesMenu();
     markCurrentPage();
     updateCurrentYear();
   }

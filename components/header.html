@@ -1,131 +1,54 @@
-<header class="global-header" id="topo">
-  <div class="container global-header-inner">
-
-    <a
-      class="global-brand"
-      href="/"
-      aria-label="Santana Tech - Página inicial"
-    >
-      <img
-        src="/assets/logo.png"
-        alt="Santana Tech — desenvolvimento de sistemas personalizados, automação e inteligência artificial"
-      >
+<header class="st-header" id="topo">
+  <div class="st-header-inner">
+    <a class="st-logo" href="/" aria-label="Santana Tech - Página inicial">
+      <img src="/assets/logo.png" alt="Santana Tech - criação de sites, sistemas e automação" width="160" height="107">
     </a>
 
-    <nav class="global-desktop-nav" aria-label="Navegação principal">
-      <a href="/sobre/" data-nav="/sobre/">
-        Quem Somos
-      </a>
+    <nav class="st-nav" aria-label="Navegação principal">
+      <a href="/" data-nav="/">Início</a>
 
-      <a class="global-diagnostic-link" href="/diagnostico/" data-nav="/diagnostico/">
-        Diagnóstico grátis
-      </a>
+      <div class="st-servicos" id="stServicos">
+        <button class="st-servicos-btn" id="stServicosBtn" type="button" aria-expanded="false" aria-controls="stServicosLista">
+          Serviços <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <div class="st-servicos-lista" id="stServicosLista">
+        <a href="/sites/" data-nav="/sites/"><strong>Criação de sites</strong><span>Site profissional no ar em até 24 horas.</span></a>
+        <a href="/sistemas-personalizados/" data-nav="/sistemas-personalizados/"><strong>Sistemas sob medida</strong><span>Sistema feito para o jeito que sua empresa trabalha.</span></a>
+        <a href="/solucoes-com-inteligencia-artificial/" data-nav="/solucoes-com-inteligencia-artificial/"><strong>Automação com IA e WhatsApp</strong><span>Atendimento automático e tarefas feitas sozinhas.</span></a>
+        <a href="/dados-e-dashboards/" data-nav="/dados-e-dashboards/"><strong>Dados e dashboards</strong><span>Planilhas organizadas e relatórios automáticos.</span></a>
+        <a href="/integracao-api/" data-nav="/integracao-api/"><strong>Integração de sistemas</strong><span>Seus programas trocando informação sozinhos.</span></a>
+        <a href="/aplicacoes-aws/" data-nav="/aplicacoes-aws/"><strong>Nuvem AWS</strong><span>Sistemas na nuvem, seguros e escaláveis.</span></a>
+        <a class="st-diag" href="/diagnostico/"><strong>Não sabe qual escolher?</strong><span>Faça o diagnóstico grátis em 2 minutos →</span></a>
+        </div>
+      </div>
 
-      <a href="/sistemas-personalizados/" data-nav="/sistemas-personalizados/">
-        Sistemas personalizados
-      </a>
-
-      <a href="/solucoes-com-inteligencia-artificial/" data-nav="/solucoes-com-inteligencia-artificial/">
-        Inteligência Artificial
-      </a>
-
-      <a href="/sites/" data-nav="/sites/">
-        Sites
-      </a>
-
-      <a href="/dados-e-dashboards/" data-nav="/dados-e-dashboards/">
-        Dados e Dashboards
-      </a>
-
-      <a href="/projetos/" data-nav="/projetos/">
-        Projetos
-      </a>
-
-      <a href="/#contato">
-        Contato
-      </a>
+      <a href="/projetos/" data-nav="/projetos/">Projetos</a>
+      <a href="/sobre/" data-nav="/sobre/">Quem somos</a>
+      <a href="/#contato">Contato</a>
     </nav>
 
-    <div class="global-header-actions">
-      <a
-        class="global-header-cta pulse-attention"
-        href="https://wa.me/5511956919990?text=Olá,%20gostaria%20de%20agendar%20uma%20conversa%20sobre%20um%20projeto."
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          src="/assets/whatsapp.png"
-          alt=""
-        >
+    <a class="st-cta" href="https://wa.me/5511956919990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">
+      <img src="/assets/whatsapp-branco.png" alt="" width="20" height="20"><span>Falar no WhatsApp</span>
+    </a>
 
-        <span>Solicite uma agenda</span>
-      </a>
-
-      <button
-        class="global-menu-toggle"
-        id="globalMenuToggle"
-        type="button"
-        aria-label="Abrir menu"
-        aria-expanded="false"
-        aria-controls="globalMobileMenu"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-
+    <button class="st-menu-btn" id="globalMenuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="globalMobileMenu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 
-  <nav
-    class="global-mobile-nav"
-    id="globalMobileMenu"
-    aria-label="Menu móvel"
-    hidden
-  >
-    <a class="global-diagnostic-link" href="/diagnostico/" data-nav="/diagnostico/">
-      Diagnóstico grátis: descubra seu nível
-    </a>
-
-    <a href="/sobre/" data-nav="/sobre/">
-      Quem Somos
-    </a>
-
-    <a href="/#especialidades">
-      Especialidades
-    </a>
-
-    <a href="/sistemas-personalizados/" data-nav="/sistemas-personalizados/">
-      Sistemas personalizados
-    </a>
-
-    <a href="/solucoes-com-inteligencia-artificial/" data-nav="/solucoes-com-inteligencia-artificial/">
-      Inteligência Artificial
-    </a>
-
-    <a href="/sites/" data-nav="/sites/">
-      Sites
-    </a>
-
-    <a href="/dados-e-dashboards/" data-nav="/dados-e-dashboards/">
-      Dados e Dashboards
-    </a>
-
-    <a href="/projetos/" data-nav="/projetos/">
-      Projetos
-    </a>
-
-    <a href="/#contato">
-      Contato
-    </a>
-
-    <a
-      class="global-mobile-cta"
-      href="https://wa.me/5511956919990?text=Olá,%20gostaria%20de%20agendar%20uma%20conversa%20sobre%20um%20projeto."
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Solicite uma agenda
-    </a>
+  <nav class="st-mobile" id="globalMobileMenu" aria-label="Menu do celular" hidden>
+    <a href="/" data-nav="/">Início</a>
+    <div class="st-mobile-titulo">Serviços</div>
+    <a class="st-sub" href="/sites/" data-nav="/sites/">Criação de sites</a>
+    <a class="st-sub" href="/sistemas-personalizados/" data-nav="/sistemas-personalizados/">Sistemas sob medida</a>
+    <a class="st-sub" href="/solucoes-com-inteligencia-artificial/" data-nav="/solucoes-com-inteligencia-artificial/">Automação com IA e WhatsApp</a>
+    <a class="st-sub" href="/dados-e-dashboards/" data-nav="/dados-e-dashboards/">Dados e dashboards</a>
+    <a class="st-sub" href="/integracao-api/" data-nav="/integracao-api/">Integração de sistemas</a>
+    <a class="st-sub" href="/aplicacoes-aws/" data-nav="/aplicacoes-aws/">Nuvem AWS</a>
+    <a href="/diagnostico/" data-nav="/diagnostico/">Diagnóstico grátis</a>
+    <a href="/projetos/" data-nav="/projetos/">Projetos</a>
+    <a href="/sobre/" data-nav="/sobre/">Quem somos</a>
+    <a href="/#contato">Contato</a>
+    <a class="st-mobile-cta" href="https://wa.me/5511956919990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
   </nav>
 </header>

@@ -1,383 +1,142 @@
-.global-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(10, 45, 69, 0.08);
-  backdrop-filter: blur(18px);
+/* =========================================================
+   SANTANA TECH — CABEÇALHO, MENU E RODAPÉ (todas as páginas)
+   Cores do logo: azul #0098C8 + preto. Fonte: Arial.
+   ========================================================= */
+
+/* Arial em todo o site, inclusive páginas antigas */
+html body,
+html body h1, html body h2, html body h3, html body h4, html body h5, html body h6,
+html body p, html body a, html body span, html body small, html body strong, html body b,
+html body li, html body label, html body button, html body input, html body select,
+html body textarea, html body summary, html body div, html body article, html body i {
+  font-family: Arial, Helvetica, sans-serif !important;
 }
 
-.global-header-inner {
-  min-height: 78px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+/* ---------- Cabeçalho ---------- */
+.st-header {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255, 255, 255, .97);
+  border-bottom: 1px solid #e3e8ec;
+  backdrop-filter: blur(12px);
 }
-
-.global-brand {
-  flex: 0 0 auto;
-  text-decoration: none;
+.st-header-inner {
+  width: min(calc(100% - 40px), 1140px); margin: 0 auto;
+  min-height: 76px; display: flex; align-items: center; gap: 28px;
 }
+.st-logo img { width: 160px; height: auto; display: block; }
 
-.global-brand img {
-  display: block;
-  width: 158px;
-  height: auto;
+.st-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.st-nav > a, .st-servicos-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 10px;
+  color: #0b0d10; font-size: 16px; font-weight: 700; text-decoration: none;
+  background: none; border: 0; cursor: pointer;
 }
+.st-nav > a:hover, .st-servicos-btn:hover, .st-servicos.aberto .st-servicos-btn,
+.st-nav > a.active { color: #0081ab; background: #e9f7fc; }
+.st-servicos-btn svg { width: 12px; height: 12px; transition: transform .15s; }
+.st-servicos.aberto .st-servicos-btn svg { transform: rotate(180deg); }
 
-.global-desktop-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin-left: auto;
+/* Lista suspensa de serviços */
+.st-servicos { position: relative; }
+.st-servicos-lista {
+  position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+  width: 640px; padding: 14px; border-radius: 16px; background: #fff;
+  border: 1px solid #e3e8ec; box-shadow: 0 24px 60px rgba(11, 13, 16, .14);
+  display: none; grid-template-columns: 1fr 1fr; gap: 4px;
 }
-
-.global-desktop-nav a {
-  position: relative;
-  color: #345064;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
+.st-servicos-lista::before { /* ponte para o mouse não perder o menu */
+  content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px;
 }
-
-.global-desktop-nav a::after {
-  content: "";
-  position: absolute;
-  right: 100%;
-  bottom: -8px;
-  left: 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    #20c7c9,
-    #2e7df1
-  );
-  transition: right 0.22s ease;
+.st-servicos.aberto .st-servicos-lista { display: grid; }
+@media (hover: hover) and (min-width: 981px) {
+  .st-servicos:hover .st-servicos-lista { display: grid; }
 }
-
-.global-desktop-nav a:hover::after,
-.global-desktop-nav a.active::after {
-  right: 0;
+.st-servicos-lista a {
+  display: block; padding: 14px; border-radius: 12px; text-decoration: none; color: #0b0d10;
 }
-
-.global-dashboard-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 120px;
-  padding: 10px 14px;
-  border: 1px solid rgba(32, 199, 201, 0.25);
-  border-radius: 10px;
-  background: #eafafa;
-  color: #0d6f79 !important;
+.st-servicos-lista a:hover, .st-servicos-lista a.active { background: #e9f7fc; }
+.st-servicos-lista strong { display: block; font-size: 16px; margin-bottom: 3px; }
+.st-servicos-lista span { display: block; font-size: 14px; color: #5a6169; line-height: 1.4; }
+.st-servicos-lista .st-diag {
+  grid-column: 1 / -1; margin-top: 6px; background: #0b0d10; color: #fff;
 }
+.st-servicos-lista .st-diag:hover { background: #1c2026; }
+.st-servicos-lista .st-diag span { color: #9fdcf0; }
 
-.global-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+/* Botão WhatsApp */
+.st-cta {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px;
+  background: #0081ab; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; white-space: nowrap;
 }
+.st-cta:hover { background: #0098c8; }
+.st-cta img { width: 18px; height: 18px; }
 
-.global-header-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  gap: 7px;
-
-  min-width: 174px;
-  min-height: 42px;
-  padding: 10px 13px;
-
-  border-radius: 10px;
-  background: #071b2d;
-  color: #ffffff;
-
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  text-transform: uppercase;
-  white-space: nowrap;
+/* Botão do menu no celular */
+.st-menu-btn {
+  display: none; margin-left: auto; width: 46px; height: 46px; border-radius: 12px;
+  border: 1px solid #e3e8ec; background: #fff; cursor: pointer;
+  align-items: center; justify-content: center; flex-direction: column; gap: 5px;
 }
+.st-menu-btn span { width: 22px; height: 2px; border-radius: 2px; background: #0b0d10; }
 
-.global-header-cta span {
-  display: block;
-  white-space: nowrap;
+.st-mobile {
+  position: fixed; inset: 76px 0 auto; z-index: 999; max-height: calc(100vh - 76px); overflow-y: auto;
+  padding: 18px 20px 24px; background: #fff; border-bottom: 1px solid #e3e8ec;
+  box-shadow: 0 24px 50px rgba(11, 13, 16, .12);
 }
-
-.global-header-cta img {
-  flex: 0 0 auto;
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
+.st-mobile a {
+  display: block; padding: 14px 4px; border-bottom: 1px solid #eef1f3;
+  color: #0b0d10; font-size: 17px; font-weight: 700; text-decoration: none;
 }
-
-.global-menu-toggle {
-  display: none;
-  width: 44px;
-  height: 44px;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 5px;
-  padding: 0;
-  border: 1px solid rgba(13, 48, 75, 0.12);
-  border-radius: 11px;
-  background: #ffffff;
-  cursor: pointer;
+.st-mobile .st-mobile-titulo {
+  padding: 16px 4px 6px; color: #0081ab; font-size: 13px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
 }
-
-.global-menu-toggle span {
-  width: 20px;
-  height: 2px;
-  border-radius: 999px;
-  background: #071b2d;
-}
-
-.global-mobile-nav {
-  position: fixed;
-  inset: 78px 0 auto;
-  z-index: 999;
-  max-height: calc(100vh - 78px);
-  overflow-y: auto;
-  padding: 20px;
-  border-bottom: 1px solid rgba(13, 48, 75, 0.12);
-  background: #ffffff;
-  box-shadow: 0 22px 60px rgba(6, 30, 48, 0.12);
-}
-
-.global-mobile-nav a {
-  display: block;
-  padding: 14px 5px;
-  border-bottom: 1px solid rgba(10, 44, 67, 0.08);
-  color: #27465c;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.global-mobile-nav a.active {
-  color: #0d8490;
-}
-
-.global-mobile-dashboard {
-  color: #0d6f79 !important;
-}
-
-.global-mobile-cta {
-  margin-top: 12px;
-  padding: 14px !important;
-  border: 0 !important;
-  border-radius: 10px;
-  background: #071b2d;
-  color: #ffffff !important;
-  text-align: center;
-}
-
-/* RODAPÉ CLARO */
-
-.global-footer {
-  padding: 64px 0 0;
-  background: #f5f9fc;
-  color: #183246;
-  border-top: 1px solid rgba(15, 61, 91, 0.1);
-}
-
-.global-footer-grid {
-  display: grid;
-  grid-template-columns: 1.35fr repeat(4, 1fr);
-  gap: 36px;
-}
-
-.global-footer-brand img {
-  width: 190px;
-  height: auto;
-}
-
-.global-footer-brand p {
-  max-width: 330px;
-  margin: 20px 0;
-  color: #657d8e;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.global-footer-about {
-  color: #167f91;
-  font-size: 13px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.global-footer-about:hover {
-  color: #0f5f70;
-}
-
-.global-footer-grid > div:not(.global-footer-brand) {
-  display: flex;
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.global-footer-grid strong {
-  margin-bottom: 7px;
-  color: #061827;
-  font-size: 13px;
-}
-
-.global-footer-grid a,
-.global-footer-grid span {
-  color: #657d8e;
-  font-size: 12px;
-  line-height: 1.5;
-  text-decoration: none;
-}
-
-.global-footer-grid a {
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.global-footer-grid a:hover {
-  color: #167f91;
-  transform: translateX(2px);
-}
-
-.global-footer-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-top: 48px;
-  padding: 22px 0;
-  border-top: 1px solid rgba(15, 61, 91, 0.1);
-}
-
-.global-footer-bottom p,
-.global-footer-bottom a {
-  margin: 0;
-  color: #78909f;
-  font-size: 11px;
-  text-decoration: none;
-}
-
-.global-footer-bottom a:hover {
-  color: #167f91;
-}
-
-.component-load-error {
-  padding: 15px;
-  background: #fff1f1;
-  color: #8f2525;
-  font-size: 13px;
-  text-align: center;
-}
-
-@media (max-width: 1080px) {
-  .global-desktop-nav {
-    gap: 13px;
-  }
-
-  .global-desktop-nav a {
-    font-size: 11px;
-  }
-
-  .global-header-cta {
-    display: none;
-  }
+.st-mobile .st-sub { padding-left: 16px; font-weight: 400; }
+.st-mobile .st-mobile-cta {
+  margin-top: 16px; border: 0; border-radius: 12px; background: #0081ab; color: #fff; text-align: center;
 }
 
 @media (max-width: 980px) {
-  .global-desktop-nav {
-    display: none;
-  }
-
-  .global-menu-toggle {
-    display: inline-flex;
-  }
-
-  .global-footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .global-footer-brand {
-    grid-column: 1 / -1;
-  }
+  .st-nav, .st-header-inner > .st-cta { display: none; }
+  .st-menu-btn { display: inline-flex; }
+}
+@media (max-width: 640px) {
+  .st-header-inner { min-height: 70px; }
+  .st-mobile { inset: 70px 0 auto; max-height: calc(100vh - 70px); }
+  .st-logo img { width: 145px; }
 }
 
-@media (max-width: 680px) {
-  .global-header-inner {
-    min-height: 72px;
-  }
-
-  .global-brand img {
-    width: 145px;
-  }
-
-  .global-mobile-nav {
-    inset: 72px 0 auto;
-    max-height: calc(100vh - 72px);
-  }
-
-  .global-footer {
-    padding-top: 46px;
-  }
-
-  .global-footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .global-footer-brand {
-    grid-column: auto;
-  }
-
-  .global-footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+/* ---------- Rodapé ---------- */
+.st-footer { padding: 60px 0 0; background: #f5f8fa; border-top: 1px solid #e3e8ec; color: #5a6169; }
+.st-footer-grid {
+  width: min(calc(100% - 40px), 1140px); margin: 0 auto;
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 36px;
+}
+.st-footer img { width: 170px; margin-bottom: 14px; }
+.st-footer p { font-size: 15px; line-height: 1.6; max-width: 300px; }
+.st-footer strong { display: block; margin-bottom: 12px; color: #0b0d10; font-size: 16px; }
+.st-footer a, .st-footer span { display: block; margin-bottom: 9px; color: #5a6169; font-size: 15px; text-decoration: none; }
+.st-footer a:hover { color: #0081ab; }
+.st-footer-base {
+  width: min(calc(100% - 40px), 1140px); margin: 40px auto 0; padding: 20px 0;
+  border-top: 1px solid #e3e8ec; display: flex; justify-content: space-between; gap: 16px; font-size: 14px;
+}
+.st-footer-base a, .st-footer-base span { display: inline; margin: 0; }
+.st-footer-base p { max-width: none; font-size: 14px; }
+@media (max-width: 980px) { .st-footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .st-footer-grid { grid-template-columns: 1fr; }
+  .st-footer-base { flex-direction: column; }
 }
 
-
-/* Link do diagnóstico gratuito no menu */
-.global-desktop-nav a.global-diagnostic-link,
-.global-mobile-nav a.global-diagnostic-link {
-  color: #12907c;
-  font-weight: 800;
+/* Botão flutuante de WhatsApp */
+.st-whats {
+  position: fixed; right: 20px; bottom: 20px; z-index: 900;
+  display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+  background: #0081ab; box-shadow: 0 12px 30px rgba(0, 129, 171, .4);
 }
+.st-whats img { width: 30px; height: 30px; }
 
-/* Evita rolagem horizontal do cabeçalho em telas médias */
-@media (max-width: 1460px) and (min-width: 981px) {
-  .global-header-inner {
-    gap: 16px;
-  }
-
-  .global-desktop-nav {
-    gap: 14px;
-  }
-
-  .global-desktop-nav a[href="/#contato"] {
-    display: none;
-  }
-}
-
-@media (max-width: 1300px) and (min-width: 981px) {
-  .global-desktop-nav a[href="/sobre/"] {
-    display: none;
-  }
-
-  .global-header-cta span {
-    font-size: 11px;
-  }
-}
-
-@media (max-width: 1160px) and (min-width: 981px) {
-  .global-desktop-nav a[href="/projetos/"] {
-    display: none;
-  }
-}
+.component-load-error { padding: 12px; background: #fff1f1; color: #8f2525; font-size: 13px; text-align: center; }
+body.menu-open { overflow: hidden; }

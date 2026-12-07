@@ -6,7 +6,7 @@
 <title>Diagnóstico gratuito: em que nível está a operação da sua empresa? | Santana Tech</title>
 <meta content="Responda 9 perguntas rápidas e descubra o nível de organização, automação e uso de dados da sua empresa, quantas horas por mês sua equipe perde com tarefas repetitivas e qual é o próximo passo." name="description"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
-<meta content="#071b2d" name="theme-color"/>
+<meta content="#0098c8" name="theme-color"/>
 <link href="https://santanatechsp.com.br/diagnostico/" rel="canonical"/>
 <link href="/assets/favicon.png" rel="icon" type="image/png"/>
 <link href="/assets/favicon.png" rel="apple-touch-icon"/>
@@ -18,11 +18,9 @@
 <meta content="https://santanatechsp.com.br/diagnostico/" property="og:url"/>
 <meta content="https://santanatechsp.com.br/assets/capa-santana-tech.jpg" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="/css/home.css" rel="stylesheet"/>
 <link href="/css/components.css" rel="stylesheet"/>
+<link href="/css/brand-legacy.css" rel="stylesheet"/>
 <style>
   /* =======================================================
      DIAGNÓSTICO — página independente
@@ -32,10 +30,10 @@
     overflow: hidden;
     padding: 140px 0 120px;
     background:
-      radial-gradient(900px 420px at 85% -10%, rgba(32, 199, 201, .22), transparent 60%),
-      radial-gradient(700px 380px at -10% 110%, rgba(118, 104, 244, .20), transparent 60%),
+      radial-gradient(900px 420px at 85% -10%, rgba(17, 166, 216, .22), transparent 60%),
+      radial-gradient(700px 380px at -10% 110%, rgba(104, 209, 244, .20), transparent 60%),
       linear-gradient(160deg, var(--navy-950), var(--navy-850));
-    color: #fff;
+    color: #ffffff;
   }
   .dg-hero-grid {
     display: grid;
@@ -50,7 +48,7 @@
     line-height: 1.06;
     letter-spacing: -.035em;
   }
-  .dg-hero h1 span { color: #72e2df; }
+  .dg-hero h1 span { color: #62cef2; }
   .dg-hero p.lead {
     margin: 0 0 26px;
     max-width: 560px;
@@ -79,12 +77,12 @@
     height: 26px;
     place-items: center;
     border-radius: 8px;
-    background: rgba(114, 226, 223, .14);
-    color: #72e2df;
+    background: rgba(98, 206, 242, .14);
+    color: #62cef2;
     font-size: 13px;
   }
   .dg-hero .button-light { min-height: 56px; font-size: 14px; }
-  .dg-note { display: block; margin-top: 14px; color: rgba(255,255,255,.55); font-size: 13px; }
+  .dg-note { display: block; margin-top: 14px; color: rgba(255, 255, 255,.55); font-size: 13px; }
 
   /* Escada de níveis (hero e resultado) */
   .dg-ladder {
@@ -143,7 +141,7 @@
     padding: 38px;
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    background: #fff;
+    background: #ffffff;
     box-shadow: var(--shadow-md);
   }
   .dg-progress-top {
@@ -194,24 +192,24 @@
     padding: 17px 18px;
     border: 1.5px solid var(--border);
     border-radius: 16px;
-    background: #fff;
+    background: #ffffff;
     cursor: pointer;
     transition: border-color .15s ease, background .15s ease, transform .15s ease;
   }
-  .dg-option:hover { border-color: rgba(46, 125, 241, .45); transform: translateY(-1px); }
+  .dg-option:hover { border-color: rgba(46, 192, 241, .45); transform: translateY(-1px); }
   .dg-option input { position: absolute; opacity: 0; pointer-events: none; }
   .dg-option .dg-radio {
     flex: 0 0 22px;
     width: 22px;
     height: 22px;
-    border: 2px solid rgba(13, 48, 75, .25);
+    border: 2px solid rgba(18, 20, 23, .25);
     border-radius: 50%;
     transition: border .15s ease;
   }
   .dg-option span.txt { font-size: 15px; font-weight: 600; line-height: 1.45; }
   .dg-option input:checked ~ .dg-radio { border: 7px solid var(--blue); }
-  .dg-option:has(input:checked) { border-color: var(--blue); background: #f2f7ff; }
-  .dg-option input:focus-visible ~ .dg-radio { outline: 3px solid rgba(46,125,241,.35); outline-offset: 3px; }
+  .dg-option:has(input:checked) { border-color: var(--blue); background: #f2fcff; }
+  .dg-option input:focus-visible ~ .dg-radio { outline: 3px solid rgba(46, 192, 241,.35); outline-offset: 3px; }
   .dg-nav {
     display: flex;
     justify-content: space-between;
@@ -336,14 +334,14 @@
   .dg-list li strong { display: block; margin-bottom: 3px; font-size: 15px; }
   .dg-list li span { color: var(--muted); font-size: 14px; line-height: 1.6; }
   .dg-gap b { background: #fff1ee; color: #d4533f; }
-  .dg-plan b { background: #e9f8f6; color: #12907c; }
+  .dg-plan b { background: #e9f4f8; color: #0c7396; }
   .dg-plan a { color: var(--blue); font-weight: 700; text-decoration: none; }
   .dg-cta {
     margin-top: 34px;
     padding: 30px;
     border-radius: 24px;
     background: linear-gradient(150deg, var(--navy-900), var(--navy-800));
-    color: #fff;
+    color: #ffffff;
   }
   .dg-cta h3 {
     margin: 0 0 8px;
@@ -351,7 +349,7 @@
     font-size: 24px;
     letter-spacing: -.02em;
   }
-  .dg-cta p { margin: 0 0 20px; color: rgba(255,255,255,.75); line-height: 1.7; }
+  .dg-cta p { margin: 0 0 20px; color: rgba(255, 255, 255,.75); line-height: 1.7; }
   .dg-cta-fields {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -361,7 +359,7 @@
   .dg-cta label span {
     display: block;
     margin-bottom: 6px;
-    color: rgba(255,255,255,.7);
+    color: rgba(255, 255, 255,.7);
     font-size: 12px;
     font-weight: 700;
   }
@@ -369,22 +367,22 @@
     width: 100%;
     min-height: 48px;
     padding: 0 14px;
-    border: 1px solid rgba(255,255,255,.18);
+    border: 1px solid rgba(255, 255, 255,.18);
     border-radius: 12px;
-    background: rgba(255,255,255,.06);
-    color: #fff;
+    background: rgba(255, 255, 255,.06);
+    color: #ffffff;
   }
-  .dg-cta input::placeholder { color: rgba(255,255,255,.4); }
+  .dg-cta input::placeholder { color: rgba(255, 255, 255,.4); }
   .dg-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .dg-cta .button-whats {
-    background: #25d366;
-    color: #06311b;
-    box-shadow: 0 14px 32px rgba(37, 211, 102, .25);
+    background: #13b1e5;
+    color: #121417;
+    box-shadow: 0 14px 32px rgba(19, 177, 229, .25);
     font-size: 14px;
   }
   .dg-cta .button-whats img { width: 20px; height: 20px; }
   .dg-cta .dg-link-light {
-    color: rgba(255,255,255,.8);
+    color: rgba(255, 255, 255,.8);
     font-weight: 700;
     font-size: 14px;
     background: none;
@@ -413,7 +411,7 @@
     padding: 26px;
     border: 1px solid var(--border);
     border-radius: 20px;
-    background: #fff;
+    background: #ffffff;
   }
   .dg-how i {
     color: var(--cyan);

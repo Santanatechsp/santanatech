@@ -1,0 +1,8 @@
+/* Ajustes de padronização para Quem somos, Projetos e Diagnóstico */
+body { color: #1b1f24; }
+h1, h2, h3 { letter-spacing: -0.01em; }
+h1 span, h2 span {
+  -webkit-text-fill-color: currentColor;
+}
+h1 span { color: #0098c8 !important; background: none !important; }
+.pulse-attention, .pulse-attention::after { animation: none !important; }
