@@ -58,10 +58,10 @@ html body textarea, html body summary, html body div, html body article, html bo
 .st-servicos-lista strong { display: block; font-size: 16px; margin-bottom: 3px; }
 .st-servicos-lista span { display: block; font-size: 14px; color: #5a6169; line-height: 1.4; }
 .st-servicos-lista .st-diag {
-  grid-column: 1 / -1; margin-top: 6px; background: #0b0d10; color: #fff;
+  grid-column: 1 / -1; margin-top: 6px; background: #e9f7fc; color: #0b0d10;
 }
-.st-servicos-lista .st-diag:hover { background: #1c2026; }
-.st-servicos-lista .st-diag span { color: #9fdcf0; }
+.st-servicos-lista .st-diag:hover { background: #d6f0f9; }
+.st-servicos-lista .st-diag span { color: #0081ab; }
 
 /* Botão WhatsApp */
 .st-cta {
@@ -108,7 +108,7 @@ html body textarea, html body summary, html body div, html body article, html bo
 }
 
 /* ---------- Rodapé ---------- */
-.st-footer { padding: 60px 0 0; background: #f5f8fa; border-top: 1px solid #e3e8ec; color: #5a6169; }
+.st-footer { padding: 60px 0 0; background: #ffffff; border-top: 1px solid #e3e8ec; color: #5a6169; }
 .st-footer-grid {
   width: min(calc(100% - 40px), 1140px); margin: 0 auto;
   display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 36px;
