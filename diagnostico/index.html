@@ -618,7 +618,7 @@
         { label: 'Comércio ou varejo', value: 'Comércio ou varejo' },
         { label: 'Serviços (oficina, barbearia, clínica, escritório…)', value: 'Serviços' },
         { label: 'Indústria, distribuição ou logística', value: 'Indústria/logística' },
-        { label: 'Comunicação, agência, clipping ou monitoramento de mídia', value: 'Comunicação/mídia' },
+        { label: 'Comunicação, marketing ou agência', value: 'Comunicação/mídia' },
         { label: 'Outro segmento', value: 'Outro' }
       ]
     },
@@ -922,9 +922,9 @@
     var plan = L.plan.slice();
     if (r.segmento === 'Comunicação/mídia') {
       plan = plan.slice(0, 2).concat([{
-        t: 'Inteligência de mídia para a sua operação',
-        d: 'Captura de rádio, TV e web, IA para classificar e resumir conteúdos e painéis de reputação para os seus clientes.',
-        link: '/analise-de-reputacao/', linkText: 'Ver análise de reputação'
+        t: 'Dados e entregas automatizadas para a sua agência',
+        d: 'Relatórios automáticos, dashboards para os seus clientes e IA para organizar e resumir informações sem trabalho manual.',
+        link: '/dados-e-dashboards/', linkText: 'Ver dados e dashboards'
       }]);
     }
     $('dgPlan').innerHTML = plan.map(function (p, i) {

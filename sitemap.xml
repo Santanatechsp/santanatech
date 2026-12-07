@@ -29,32 +29,15 @@
     <loc>https://santanatechsp.com.br/integracao-api/</loc>
   </url>
 
-  <!-- Reputação e comunicação -->
   <url>
-    <loc>https://santanatechsp.com.br/analise-de-reputacao/</loc>
+    <loc>https://santanatechsp.com.br/sites/</loc>
   </url>
 
   <url>
-    <loc>https://santanatechsp.com.br/radar-de-risco-reputacional/</loc>
+    <loc>https://santanatechsp.com.br/dados-e-dashboards/</loc>
   </url>
 
-  <url>
-    <loc>https://santanatechsp.com.br/dashboards-de-comunicacao/</loc>
-  </url>
-
-  <!-- Soluções para clipping -->
-  <url>
-  <loc>https://santanatechsp.com.br/plataforma-white-label/</loc>
-</url>
-
-<url>
-  <loc>https://santanatechsp.com.br/ia/</loc>
-</url>
-
-  <!-- Demonstrações e projetos -->
-  <url>
-    <loc>https://santanatechsp.com.br/demo-analise-reputacao/</loc>
-  </url>
+  <!-- Projetos e institucional -->
 
   <url>
     <loc>https://santanatechsp.com.br/projetos/</loc>
