@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Santana Tech | Criação de Sites, Sistemas e Automação em São Paulo</title>
-<meta name="description" content="Empresa de tecnologia em São Paulo: criação de sites, desenvolvimento de sistemas personalizados, automação com IA e chatbot para WhatsApp, integração de sistemas via API e dashboards.">
+<meta name="description" content="Empresa de tecnologia em São Paulo: dashboards em tempo real, relatórios automáticos em PDF, assistentes com inteligência artificial, automação, integração de sistemas e sistemas sob medida a partir dos dados da sua empresa.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://santanatechsp.com.br/">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -14,17 +14,18 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Santana Tech">
 <meta property="og:title" content="Santana Tech | Criação de Sites, Sistemas e Automação em São Paulo">
-<meta property="og:description" content="Empresa de tecnologia em São Paulo: criação de sites, desenvolvimento de sistemas personalizados, automação com IA e chatbot para WhatsApp, integração de sistemas via API e dashboards.">
+<meta property="og:description" content="Empresa de tecnologia em São Paulo: dashboards em tempo real, relatórios automáticos em PDF, assistentes com inteligência artificial, automação, integração de sistemas e sistemas sob medida a partir dos dados da sua empresa.">
 <meta property="og:url" content="https://santanatechsp.com.br/">
 <meta property="og:image" content="https://santanatechsp.com.br/assets/capa-santana-tech.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Santana Tech | Criação de Sites, Sistemas e Automação em São Paulo">
-<meta name="twitter:description" content="Empresa de tecnologia em São Paulo: criação de sites, desenvolvimento de sistemas personalizados, automação com IA e chatbot para WhatsApp, integração de sistemas via API e dashboards.">
+<meta name="twitter:description" content="Empresa de tecnologia em São Paulo: dashboards em tempo real, relatórios automáticos em PDF, assistentes com inteligência artificial, automação, integração de sistemas e sistemas sob medida a partir dos dados da sua empresa.">
 <meta name="twitter:image" content="https://santanatechsp.com.br/assets/capa-santana-tech.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/components.css">
-<link rel="stylesheet" href="/css/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,7 +80,7 @@
       "@id": "https://santanatechsp.com.br/#webpage",
       "url": "https://santanatechsp.com.br/",
       "name": "Santana Tech | Criação de Sites, Sistemas e Automação em São Paulo",
-      "description": "Empresa de tecnologia em São Paulo: criação de sites, desenvolvimento de sistemas personalizados, automação com IA e chatbot para WhatsApp, integração de sistemas via API e dashboards.",
+      "description": "Empresa de tecnologia em São Paulo: dashboards em tempo real, relatórios automáticos em PDF, assistentes com inteligência artificial, automação, integração de sistemas e sistemas sob medida a partir dos dados da sua empresa.",
       "isPartOf": {
         "@id": "https://santanatechsp.com.br/#website"
       },
@@ -91,203 +92,339 @@
   ]
 }
 </script>
+<style>
+/* VOICE: estúdio de engenharia confiante e claro; fundo branco, nada de neon.
+   IDEA: um carrossel 3D de "telas construídas" que gira com a rolagem, como uma vitrine giratória.
+   PICTURE: seis telas reais em miniatura (BI, PDF, assistente, globo, automação, reunião) num anel 3D.
+   COLOUR and TYPE: branco, tinta #0b1b2b, azul Santana #0098c8, apoio #e6f6fb, um toque coral #ff6a4d; Plus Jakarta Sans.
+   LAYOUT: cabeçalho, palco 3D grudado na tela durante a rolagem, depois seções em faixas brancas e azul-claras. */
+:root{color-scheme:light;--ink:#0b1b2b;--mut:#5b6b7b;--line:#e3eaf0;--blue:#0098c8;--blue2:#0077a8;--soft:#eef8fc;--acc:#ff6a4d;--ok:#16a34a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.025em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15.5px;border:1px solid var(--line);background:#fff;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -16px rgba(0,60,90,.5)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn svg{width:18px;height:18px;fill:currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+.xx-top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.marca svg{width:34px;height:34px}
+.marca span{color:var(--blue)}
+.menu{display:flex;gap:22px;margin-left:auto;font-size:14.5px;font-weight:600}
+.menu a{text-decoration:none;color:var(--mut)}.menu a:hover{color:var(--ink)}
+.top .btn{min-height:42px;padding:9px 16px;font-size:14.5px}
+@media(max-width:860px){.menu{display:none}.top .btn{margin-left:auto}}
+</style>
+<style>
+.hero{padding:clamp(48px,7vw,96px) 0 20px;text-align:center}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--blue2);font-weight:700;font-size:13.5px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.hero h1{font-size:clamp(36px,5.6vw,72px);font-weight:800;margin:20px auto 0;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:62ch;margin:20px auto 0}
+.hero .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.provas{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:34px;font-size:14px;color:var(--mut)}
+.provas b{color:var(--ink)}
+.estrelas{color:#f5a524;letter-spacing:1px}
+.rola{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.rola i{width:24px;height:38px;border:2px solid #b9c7d3;border-radius:14px;position:relative}
+.rola i::after{content:'';position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--blue);animation:rola 1.6s infinite}
+@keyframes rola{60%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+</style>
+<style>
+/* palco 3D grudado durante a rolagem */
+.vit{position:relative;height:620vh}
+.palco{position:sticky;top:var(--hh,70px);height:calc(100vh - var(--hh,70px));display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:center;gap:2vw;max-width:1320px;margin:0 auto;padding:0 max(4vw,18px)}
+.txt{position:relative;height:330px}
+.passo{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;pointer-events:none}
+.passo.on{opacity:1;transform:none;pointer-events:auto}
+.passo small{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--blue);font-size:14px}
+.passo small b{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--soft);font-size:13px}
+.passo h2{font-size:clamp(28px,3.4vw,46px);margin-top:14px;font-weight:800}
+.passo p{color:var(--mut);font-size:17px;max-width:44ch;margin:14px 0 0}
+.passo ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.passo li{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:#f3f6f9;color:var(--ink)}
+.cena3d{position:relative;height:min(74vh,640px);perspective:1800px;perspective-origin:50% 42%}
+.txt{z-index:3}
+.cena3d{z-index:1}
+.txt::before{content:'';position:absolute;top:-40%;bottom:-40%;left:-60vw;right:-110px;background:linear-gradient(90deg,#fff 84%,rgba(255,255,255,0));z-index:-1;pointer-events:none}
+.vit{overflow-x:clip}
+.anel{position:absolute;left:50%;top:38%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.tela{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);border-radius:18px;background:#fff;border:1px solid #dfe7ee;box-shadow:0 40px 80px -40px rgba(0,50,80,.45),0 10px 24px -14px rgba(0,50,80,.25);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:filter .3s}
+.tela .bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #edf1f5;background:#fafcfd;font-size:11.5px;color:var(--mut);font-weight:700}
+.tela .bar i{width:8px;height:8px;border-radius:50%;background:#e2e8ee}
+.tela .bar i:nth-child(1){background:#ff6b6b}.tela .bar i:nth-child(2){background:#ffc14d}.tela .bar i:nth-child(3){background:#36cf8a}
+.tela .bar span{margin-left:8px}
+.sombra{position:absolute;left:50%;bottom:4%;width:62%;height:40px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,60,90,.18),transparent);filter:blur(4px)}
+.pontos{position:absolute;right:6px;z-index:2;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.pontos button{width:10px;height:10px;border-radius:50%;border:0;background:#cfd9e2;padding:0;cursor:pointer;transition:.3s}
+.pontos button.on{background:var(--blue);height:26px;border-radius:6px}
+.barraP{position:absolute;left:0;right:0;bottom:22px;height:3px;background:#edf2f6;border-radius:3px;overflow:hidden;max-width:300px}
+.ilus{position:absolute;right:max(4vw,18px);bottom:16px;font-size:12px;color:#8a99a8}
+.barraP i{display:block;height:100%;width:0;background:var(--blue)}
+@media(max-width:900px){.txt::before{right:-40px;left:-40px;bottom:-10px;top:-30px;background:#fff}.vit{height:640vh}.palco{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:18px;gap:0}.txt{height:210px}.passo h2{font-size:28px}.passo p{font-size:15.5px}.passo ul{display:none}.cena3d{height:calc(100vh - var(--hh,70px) - 240px);min-height:340px}.pontos{right:-6px}.barraP{display:none}}
+</style>
+<style>
+/* miniaturas dentro das telas */
+.dash{padding:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.k{border:1px solid #edf1f5;border-radius:10px;padding:8px 10px}
+.k small{display:block;font-size:9.5px;color:var(--mut);font-weight:700}
+.k b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.k i{font-style:normal;font-size:9.5px;color:var(--ok);font-weight:800;margin-left:4px}
+.ch{grid-column:span 3;border:1px solid #edf1f5;border-radius:10px;padding:8px;height:150px}
+.ch2{border:1px solid #edf1f5;border-radius:10px;padding:8px;height:150px;display:grid;place-items:center}
+.ch svg,.ch2 svg{width:100%;height:100%}
+.ln{grid-column:span 4;display:flex;gap:6px;align-items:flex-end;height:70px;border:1px solid #edf1f5;border-radius:10px;padding:8px}
+.ln i{flex:1;background:linear-gradient(to top,#0098c8,#5cc8e8);border-radius:4px 4px 0 0}
+.pdf{position:relative;height:calc(100% - 30px);background:#f3f6f9}
+.pg{position:absolute;width:44%;aspect-ratio:.72;border-radius:6px;background:#fff;box-shadow:0 14px 30px -18px rgba(0,40,60,.55);padding:10px;overflow:hidden}
+.pg.capa{background:linear-gradient(150deg,#004c66,#0098c8);color:#fff}
+.pg .l{height:6px;border-radius:3px;background:#e7edf2;margin:6px 0}
+.pg.capa .l{background:rgba(255,255,255,.35)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:10px;height:calc(100% - 30px);background:#fbfdfe}
+.bal{max-width:80%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.45}
+.bal.eu{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:3px}
+.bal.ia{align-self:flex-start;background:#fff;border:1px solid #e6edf2;border-bottom-left-radius:3px}
+.bal.ia b{color:var(--blue2)}
+.anexo{display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 9px;border-radius:9px;background:var(--soft);font-weight:700;font-size:11.5px}
+.anexo i{width:22px;height:26px;border-radius:4px;background:#ff6a4d;display:block}
+.dig{align-self:flex-start;display:flex;gap:4px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid #e6edf2}
+.dig i{width:6px;height:6px;border-radius:50%;background:#9fb3c2;animation:dig 1.2s infinite}.dig i:nth-child(2){animation-delay:.2s}.dig i:nth-child(3){animation-delay:.4s}
+@keyframes dig{50%{opacity:.25;transform:translateY(-3px)}}
+.glb{height:calc(100% - 30px);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;background:radial-gradient(circle at 35% 50%,#eaf7fc,#fff 70%)}
+.glb canvas{width:100%;height:100%}
+.rk{padding:10px 14px 10px 0;font-size:11.5px}
+.rk div{display:flex;justify-content:space-between;padding:6px 8px;border-radius:7px}
+.rk div.on{background:var(--blue);color:#fff;font-weight:800}
+.rk b{font-weight:800}
+.flx{height:calc(100% - 30px);background:#fbfdfe}
+.flx svg{width:100%;height:100%}
+.flx .fl{stroke-dasharray:6 8;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-28}}
+.reu{height:calc(100% - 30px);display:grid;grid-template-columns:1fr 1.1fr}
+.reu .esq{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-right:1px solid #edf1f5}
+.mic{width:66px;height:66px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,106,77,.15);animation:mic 1.6s infinite}
+@keyframes mic{50%{box-shadow:0 0 0 16px rgba(255,106,77,0)}}
+.mic svg{width:28px;height:28px;fill:#fff}
+.onda{display:flex;gap:3px;align-items:center;height:38px}
+.onda i{width:3px;border-radius:2px;background:var(--acc);animation:on 1s ease-in-out infinite}
+@keyframes on{50%{transform:scaleY(.3)}}
+.reu .dir{padding:12px;font-size:11.5px;display:flex;flex-direction:column;gap:8px}
+.reu .dir b{display:block;font-size:10px;color:var(--acc)}
+.reu .dir .r b{color:var(--mut)}
+.chip3{display:inline-block;margin-top:3px;font-size:9.5px;font-weight:800;color:var(--blue2);background:var(--soft);border-radius:999px;padding:1px 7px}
+</style>
+<style>
+.faixa{padding:clamp(64px,8vw,112px) 0}
+.faixa.az{background:var(--soft)}
+.sec-h{max-width:760px;margin-bottom:40px}
+.sec-h small{font-weight:800;color:var(--blue);font-size:14px}
+.sec-h h2{font-size:clamp(30px,3.8vw,50px);font-weight:800;margin-top:10px}
+.sec-h p{color:var(--mut);font-size:17.5px;margin:14px 0 0}
+.fluxo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.fx{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.fx .n{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--blue);color:#fff;font-weight:800}
+.fx h3{font-size:21px;margin:16px 0 8px}
+.fx p{margin:0;color:var(--mut)}
+.fx .fontes{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.fx .fontes span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#f3f6f9}
+@media(max-width:900px){.fluxo{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cd{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
+.cd:hover{transform:translateY(-4px);box-shadow:0 26px 40px -30px rgba(0,60,90,.5)}
+.cd .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+.cd .ic svg{width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cd h3{font-size:19px}
+.cd p{margin:0;color:var(--mut);font-size:15px}
+.cd .res{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;font-weight:700;color:var(--ink)}
+.cd .res b{color:var(--blue2)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+</style>
+<style>
+.serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sv{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none}
+.sv:hover{border-color:var(--blue)}
+.sv b{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:var(--soft);color:var(--blue2);font-size:13px}
+.sv h3{font-size:17px}.sv p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
+@media(max-width:1000px){.serv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.serv{grid-template-columns:1fr}}
+.etapas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:e;border-top:2px solid var(--ink)}
+.et{padding:22px 22px 0 0}
+.et span{font-weight:800;color:var(--blue);font-size:14px}
+.et h3{font-size:20px;margin:6px 0 8px}.et p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:860px){.etapas{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}@media(max-width:520px){.etapas{grid-template-columns:1fr}}
+</style>
+<style>
+.cta{background:var(--ink);color:#fff;border-radius:26px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.cta h2{font-size:clamp(30px,3.6vw,48px);font-weight:800}
+.cta p{color:#b7c6d3;font-size:17px;margin:14px 0 0}
+.cta .lst{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:8px;color:#dbe6ee;font-size:15px}
+.cta .lst li::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:10px}
+form.fm{background:#fff;color:var(--ink);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.fm label{font-size:13.5px;font-weight:700;display:flex;flex-direction:column;gap:5px}
+.fm input,.fm select,.fm textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;min-height:46px;background:#fff;color:var(--ink)}
+.fm textarea{min-height:90px;resize:vertical}
+.fm .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fm .btn{justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:800}
+.fm small{color:var(--mut);font-size:12.5px;text-align:center}
+.alt{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:15px}
+.alt a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+@media(max-width:900px){.cta{grid-template-columns:1fr}.fm .dois{grid-template-columns:1fr}}
+footer{padding:36px 0 46px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <div id="site-header"></div>
 <main id="conteudo">
-<section class="topo">
-  <div class="container topo-grid">
-    <div>
-      <span class="etiqueta">Empresa de tecnologia · São Paulo</span>
-      <h1>Desenvolvimento de <span class="grad-texto">sites, sistemas e automações</span> para empresas.</h1>
-      <p class="lead">Criação de sites, sistemas web sob medida, automação com inteligência artificial, integração de sistemas e dashboards. Atendimento em São Paulo e em todo o Brasil.</p>
-      <div class="acoes">
-        <a class="btn btn-azul" href="https://wa.me/5511956919990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"><img src="/assets/whatsapp-branco.png" alt="" width="20" height="20">Pedir orçamento</a>
-        <a class="btn btn-contorno" href="#servicos">Ver serviços</a>
-      </div>
-      <ul class="checks"><li>Desenvolvimento full stack</li><li>Orçamento antes do início</li><li>Atendimento direto</li></ul>
-    </div>
-    <div class="cena" aria-hidden="true">
-      <div class="cena-inner">
-        <div class="janela">
-          <div class="janela-barra"><i></i><i></i><i></i><span>santanatechsp.com.br</span></div>
-          <div class="janela-corpo">
-            <div class="janela-menu"><b></b><b></b><b></b><b></b><b></b></div>
-            <div class="janela-conteudo">
-              <div class="janela-titulo">Painel do projeto</div>
-              <div class="kpis"><div class="kpi"><small>Site</small><strong>Online</strong></div><div class="kpi"><small>API</small><strong>Ativa</strong></div><div class="kpi"><small>Backup</small><strong>Diário</strong></div></div>
-              <div class="grafico"><i style="height:40%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:78%"></i><i style="height:60%"></i><i style="height:90%"></i><i style="height:72%"></i><i style="height:84%"></i></div>
-            </div>
-          </div>
-        </div>
-        <div class="chip c2"><span class="chip-ic">WEB</span><span>Site publicado<small>Responsivo</small></span></div>
-        <div class="chip c1"><span class="chip-ic">API</span><span>Integração ativa<small>Sistemas conectados</small></span></div>
-        <div class="chip c3"><span class="chip-ic">IA</span><span>Automação com IA<small>WhatsApp</small></span></div>
-        <div class="cubo-wrap"><div class="cubo"><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
-      </div>
-    </div>
+<section class="hero" id="inicio"><div class="wrap">
+  <span class="tag"><i></i>Empresa de tecnologia · São Paulo · desde 2016</span>
+  <h1>Os dados da sua empresa viram <em>decisão</em>.</h1>
+  <p>Construímos dashboards em tempo real, relatórios automáticos em PDF, assistentes com inteligência artificial e automações, a partir dos dados que a sua empresa já tem. Sob medida, do banco de dados à tela.</p>
+  <div class="acts"><a class="btn pri" href="#contato">Quero ver isso nos meus dados</a><a class="btn" href="#vitrine">Ver o que construímos</a></div>
+  <div class="provas"><span><span class="estrelas">★★★★★</span> <b>5,0 no Google</b> · 17 avaliações</span><span><b>Atendimento</b> em todo o Brasil</span><span><b>Python, PHP, JavaScript, AWS e IA</b></span></div>
+  <div class="rola"><i></i>Role para girar a vitrine</div>
+</div></section>
+
+<section class="vit" id="vitrine">
+  <div class="palco">
+    <div class="txt" id="txt"></div>
+    <div class="cena3d" id="cena"><div class="sombra"></div><div class="anel" id="anel"></div><div class="pontos" id="pontos"></div></div>
+    <div class="barraP"><i id="prog"></i></div>
+    <span class="ilus">Telas com dados ilustrativos</span>
   </div>
 </section>
 
-<div class="tecnologias">
-  <div class="container"><b>Tecnologias:</b><span>Python</span><span>PHP</span><span>JavaScript</span><span>Bancos de dados</span><span>APIs</span><span>AWS</span><span>Inteligência Artificial</span></div>
-</div>
 
-<section class="secao" id="servicos">
-  <div class="container">
-    <div class="titulo centro">
-      <span class="etiqueta">Serviços</span>
-      <h2>O que desenvolvemos</h2>
-      <p>Clique no serviço para ver os detalhes.</p>
-    </div>
-    <div class="servicos-lista">
-      <a class="servico-linha revela" href="/sites/" data-tilt="3">
-        <span class="servico-num">01</span>
-        <div class="icone3d">WEB</div>
-        <div class="servico-texto">
-          <h3>Criação de sites</h3>
-          <p>Sites institucionais, páginas únicas e landing pages responsivas, com botão de WhatsApp, domínio próprio e configuração para o Google.</p>
-          <p class="ideal"><b>Indicado para:</b> empresas, comércios, prestadores de serviço e profissionais liberais.</p>
-        </div>
-        <span class="seta" aria-hidden="true">→</span>
-      </a>
-      <a class="servico-linha revela" href="/sistemas-personalizados/" data-tilt="3">
-        <span class="servico-num">02</span>
-        <div class="icone3d">SYS</div>
-        <div class="servico-texto">
-          <h3>Sistemas sob medida</h3>
-          <p>Sistemas web desenvolvidos para o processo da sua empresa: cadastros, pedidos, estoque, agenda, ordens de serviço e relatórios.</p>
-          <p class="ideal"><b>Indicado para:</b> empresas que controlam a operação em planilhas, papel ou sistemas que não atendem o processo.</p>
-        </div>
-        <span class="seta" aria-hidden="true">→</span>
-      </a>
-      <a class="servico-linha revela" href="/solucoes-com-inteligencia-artificial/" data-tilt="3">
-        <span class="servico-num">03</span>
-        <div class="icone3d">IA</div>
-        <div class="servico-texto">
-          <h3>Automação com IA e WhatsApp</h3>
-          <p>Chatbot com inteligência artificial para WhatsApp e automação de tarefas repetitivas, como leitura de documentos, preenchimento de dados e respostas padrão.</p>
-          <p class="ideal"><b>Indicado para:</b> empresas com alto volume de mensagens ou tarefas manuais repetitivas.</p>
-        </div>
-        <span class="seta" aria-hidden="true">→</span>
-      </a>
-      <a class="servico-linha revela" href="/dados-e-dashboards/" data-tilt="3">
-        <span class="servico-num">04</span>
-        <div class="icone3d">BI</div>
-        <div class="servico-texto">
-          <h3>Dados e dashboards</h3>
-          <p>Tratamento e unificação de dados, automação de planilhas, relatórios automáticos e dashboards com os indicadores da empresa.</p>
-          <p class="ideal"><b>Indicado para:</b> empresas que montam relatórios manualmente ou têm dados em várias planilhas e sistemas.</p>
-        </div>
-        <span class="seta" aria-hidden="true">→</span>
-      </a>
-      <a class="servico-linha revela" href="/integracao-api/" data-tilt="3">
-        <span class="servico-num">05</span>
-        <div class="icone3d">API</div>
-        <div class="servico-texto">
-          <h3>Integração de sistemas</h3>
-          <p>Integração entre ERP, CRM, loja virtual, planilhas, WhatsApp e bancos de dados por meio de APIs e rotinas automáticas.</p>
-          <p class="ideal"><b>Indicado para:</b> empresas que usam vários sistemas e transferem dados entre eles manualmente.</p>
-        </div>
-        <span class="seta" aria-hidden="true">→</span>
-      </a>
-      <a class="servico-linha revela" href="/aplicacoes-aws/" data-tilt="3">
-        <span class="servico-num">06</span>
-        <div class="icone3d">AWS</div>
-        <div class="servico-texto">
-          <h3>Nuvem AWS</h3>
-          <p>Desenvolvimento de aplicações, APIs e rotinas automáticas na AWS, migração para a nuvem, backup e monitoramento.</p>
-          <p class="ideal"><b>Indicado para:</b> empresas que precisam hospedar sistemas na nuvem ou migrar de servidores locais.</p>
-        </div>
-        <span class="seta" aria-hidden="true">→</span>
-      </a>
-    </div>
+<section class="faixa az" id="dados"><div class="wrap">
+  <div class="sec-h"><small>A partir dos seus dados</small><h2>Você já tem os dados. Nós construímos o que faltava.</h2><p>Planilhas, ERP, CRM, banco de dados, sistemas antigos: conectamos o que existe, organizamos e entregamos ferramentas que a equipe usa todos os dias, sem trocar o que já funciona.</p></div>
+  <div class="fluxo">
+    <div class="fx"><div class="n">1</div><h3>Conectamos</h3><p>Ligamos as fontes de dados da empresa por API, banco ou arquivos, com segurança e sem parar a operação.</p><div class="fontes"><span>ERP</span><span>CRM</span><span>Planilhas</span><span>MySQL</span><span>APIs</span><span>WhatsApp</span></div></div>
+    <div class="fx"><div class="n">2</div><h3>Estruturamos</h3><p>Limpamos, cruzamos e calculamos os indicadores do seu negócio, com regras que ficam guardadas no servidor e não expostas na tela.</p><div class="fontes"><span>Indicadores</span><span>Regras de negócio</span><span>Permissões</span></div></div>
+    <div class="fx"><div class="n">3</div><h3>Entregamos</h3><p>Painéis, relatórios, assistentes e automações com a cara da sua marca, dentro do sistema que a equipe já usa.</p><div class="fontes"><span>Dashboards</span><span>PDF</span><span>Assistente</span><span>Alertas</span></div></div>
   </div>
-</section>
+</div></section>
 
-<section class="secao">
-  <div class="container">
-    <div class="titulo centro">
-      <span class="etiqueta">Como trabalhamos</span>
-      <h2>Etapas de cada projeto</h2>
-      <p>Experiência em tecnologia desde 2016. Empresa formalizada em 2024.</p>
-    </div>
-    <div class="etapas">
-      <div class="etapa revela"><div class="esfera">1</div><h3>Levantamento</h3><p>Você envia a necessidade e entendemos o cenário atual.</p></div>
-      <div class="etapa revela"><div class="esfera">2</div><h3>Proposta</h3><p>Escopo, prazo e valor apresentados antes do início.</p></div>
-      <div class="etapa revela"><div class="esfera">3</div><h3>Desenvolvimento</h3><p>Entregas por etapas, com validação a cada entrega.</p></div>
-      <div class="etapa revela"><div class="esfera">4</div><h3>Publicação e suporte</h3><p>Implantação, manutenção e evolução após a entrega.</p></div>
-    </div>
-  </div>
-</section>
+<section class="faixa" id="construimos"><div class="wrap">
+  <div class="sec-h"><small>Funções que já construímos</small><h2>Ferramentas que trabalham sozinhas.</h2><p>Projetos reais que desenvolvemos para clientes, adaptáveis a qualquer segmento que tenha dados para contar uma história.</p></div>
+  <div class="cards" id="cards"></div>
+</div></section>
 
-<section class="contato" id="contato">
-  <div class="container contato-grid">
-    <div>
-      <span class="etiqueta">Contato</span>
-      <h2>Solicite um orçamento</h2>
-      <p class="lead">Preencha o formulário ou chame no WhatsApp. O retorno é feito pelo canal que você preferir.</p>
-      <ul class="contato-lista">
-        <li><i>WA</i><a href="https://wa.me/5511956919990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">(11) 95691-9990</a></li>
-        <li><i>@</i><a href="mailto:comercial@santanatechsp.com.br">comercial@santanatechsp.com.br</a></li>
-        <li><i>SP</i>São Paulo - SP · atendimento em todo o Brasil</li>
-      </ul>
-    </div>
-    <form class="formulario" id="contactForm">
-      <h3>Pedir orçamento</h3>
-      <div class="form-linha">
-        <label>Seu nome<input autocomplete="name" id="contactName" required type="text"></label>
-        <label>Empresa (opcional)<input autocomplete="organization" id="contactCompany" type="text"></label>
-      </div>
-      <div class="form-linha">
-        <label>E-mail<input autocomplete="email" id="contactEmail" required type="email"></label>
-        <label>WhatsApp<input autocomplete="tel" id="contactPhone" type="tel"></label>
-      </div>
-      <label>Serviço
-        <select id="contactSolution" required>
-          <option value="">Selecione</option><option>Criação de sites</option><option>Sistemas sob medida</option><option>Automação com IA e WhatsApp</option><option>Dados e dashboards</option><option>Integração de sistemas</option><option>Nuvem AWS</option><option>Outro / preciso de orientação</option>
-        </select>
-      </label>
-      <label>Descreva sua necessidade<textarea id="contactMessage" placeholder="Descreva brevemente o que você precisa." required></textarea></label>
-      <div class="form-botoes">
-        <button class="btn btn-azul" type="submit">Enviar pelo WhatsApp →</button>
-        <button class="btn btn-contorno" id="sendEmailButton" type="button">Enviar por e-mail</button>
-      </div>
-    </form>
+<section class="faixa az" id="servicos"><div class="wrap">
+  <div class="sec-h"><small>Serviços</small><h2>Do site ao sistema completo.</h2></div>
+  <div class="serv">
+    <a class="sv" href="https://santanatechsp.com.br/dados-e-dashboards/"><b>01</b><div><h3>Dados e dashboards</h3><p>Unificação de dados, painéis de indicadores e relatórios automáticos.</p></div></a>
+    <a class="sv" href="https://santanatechsp.com.br/solucoes-com-inteligencia-artificial/"><b>02</b><div><h3>Inteligência artificial</h3><p>Assistentes, atendimento automático e análise de textos e reuniões.</p></div></a>
+    <a class="sv" href="https://santanatechsp.com.br/sistemas-personalizados/"><b>03</b><div><h3>Sistemas sob medida</h3><p>Cadastros, pedidos, estoque, agenda, ordens de serviço e relatórios.</p></div></a>
+    <a class="sv" href="https://santanatechsp.com.br/integracao-api/"><b>04</b><div><h3>Integração de sistemas</h3><p>ERP, CRM, loja virtual, planilhas, WhatsApp e bancos de dados por API.</p></div></a>
+    <a class="sv" href="https://santanatechsp.com.br/aplicacoes-aws/"><b>05</b><div><h3>Nuvem AWS</h3><p>Aplicações, APIs, migração, backup e monitoramento.</p></div></a>
+    <a class="sv" href="https://santanatechsp.com.br/sites/"><b>06</b><div><h3>Sites e landing pages</h3><p>Sites institucionais, páginas de produto e campanhas, rápidos e responsivos.</p></div></a>
   </div>
-</section>
+</div></section>
+
+<section class="faixa" id="como"><div class="wrap">
+  <div class="sec-h"><small>Como trabalhamos</small><h2>Orçamento antes de começar. Atendimento direto do início ao fim.</h2></div>
+  <div class="etapas">
+    <div class="et"><span>Etapa 1</span><h3>Levantamento</h3><p>Entendemos o processo, os dados que existem e o que precisa mudar.</p></div>
+    <div class="et"><span>Etapa 2</span><h3>Proposta</h3><p>Escopo, prazo e valor fechados, com o que vai ser entregue em cada fase.</p></div>
+    <div class="et"><span>Etapa 3</span><h3>Desenvolvimento</h3><p>Entregas parciais para você ver funcionando e ajustar no caminho.</p></div>
+    <div class="et"><span>Etapa 4</span><h3>Publicação e suporte</h3><p>Colocamos no ar, treinamos a equipe e seguimos evoluindo o sistema.</p></div>
+  </div>
+</div></section>
+
+<section class="faixa" id="contato" style="padding-top:20px"><div class="wrap"><div class="cta">
+  <div><h2>Vamos ver isso funcionando nos seus dados?</h2><p>Conte o que a sua empresa precisa acompanhar. Respondemos com uma proposta clara: o que será construído, em quanto tempo e por quanto.</p>
+   <ul class="lst"><li>Orçamento antes de começar</li><li>Reuniões online em cada etapa</li><li>Atendimento em todo o Brasil</li></ul>
+   <div class="alt"><a href="https://wa.me/5511956919990" target="_blank" rel="noopener">WhatsApp (11) 95691-9990</a><a href="mailto:comercial@santanatechsp.com.br">comercial@santanatechsp.com.br</a></div></div>
+  <form class="fm" id="fm">
+   <div class="dois"><label>Nome<input name="nome" required autocomplete="name"></label><label>Empresa<input name="empresa" autocomplete="organization"></label></div>
+   <label>O que você quer construir<select name="serv"><option>Dashboard com os dados da empresa</option><option>Relatórios automáticos em PDF</option><option>Assistente com inteligência artificial</option><option>Automação ou integração de sistemas</option><option>Sistema sob medida</option><option>Site ou landing page</option><option>Ainda não sei, quero conversar</option></select></label>
+   <label>Conte um pouco<textarea name="msg" placeholder="Ex.: temos vendas no ERP e metas em planilha e queremos um painel por vendedor."></textarea></label>
+   <label>Seu e-mail<input name="email" type="email" autocomplete="email"></label><button class="btn pri" type="submit">Enviar pelo WhatsApp</button><button class="btn" type="button" id="fmEmail">Prefiro enviar por e-mail</button><small>Abre o WhatsApp ou o seu e-mail com a mensagem pronta.</small>
+  </form>
+</div></div></section>
 </main>
 <div id="site-footer"></div>
-<script src="/js/site.js" defer></script>
 <script>
-(function () {
-  const form = document.getElementById('contactForm');
-  const emailButton = document.getElementById('sendEmailButton');
-  if (!form) return;
-  function val(id) { return document.getElementById(id).value.trim(); }
-  function data() {
-    return { name: val('contactName'), company: val('contactCompany'), email: val('contactEmail'),
-             phone: val('contactPhone'), solution: val('contactSolution'), message: val('contactMessage') };
-  }
-  function text(d) {
-    return ['Olá, gostaria de solicitar um orçamento.', '', 'Nome: ' + d.name,
-      'Empresa: ' + (d.company || 'Não informado'), 'E-mail: ' + d.email,
-      'WhatsApp: ' + (d.phone || 'Não informado'), 'Preciso de: ' + d.solution, '', d.message].join('\n');
-  }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    window.open('https://wa.me/5511956919990?text=' + encodeURIComponent(text(data())), '_blank', 'noopener');
-  });
-  if (emailButton) emailButton.addEventListener('click', function () {
-    if (!form.reportValidity()) return;
-    const d = data();
-    window.location.href = 'mailto:comercial@santanatechsp.com.br?cc=' + encodeURIComponent('douglas@santanatechsp.com.br')
-      + '&subject=' + encodeURIComponent('Orçamento (' + d.solution + ') - ' + d.name)
-      + '&body=' + encodeURIComponent(text(d));
-  });
-})();
+{
+/* ======== as seis telas da vitrine ======== */
+const W=(t,h)=>`<div class="bar"><i></i><i></i><i></i><span>${t}</span></div>${h}`;
+const ondas=Array.from({length:22},(_,i)=>`<i style="height:${10+Math.round(Math.abs(Math.sin(i*1.3))*26)}px;animation-delay:${(i%7)*.12}s"></i>`).join('');
+const linhaSVG=(()=>{const v=[30,42,38,55,49,62,58,71,66,80,76,90];const p=v.map((y,i)=>`${(i/(v.length-1)*300).toFixed(0)},${(120-y).toFixed(0)}`).join(' ');return `<svg viewBox="0 0 300 130" preserveAspectRatio="none"><defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0098c8" stop-opacity=".28"/><stop offset="1" stop-color="#0098c8" stop-opacity="0"/></linearGradient></defs>${[30,60,90].map(y=>`<line x1="0" x2="300" y1="${y}" y2="${y}" stroke="#eef2f5"/>`).join('')}<polygon points="0,130 ${p} 300,130" fill="url(#ga)"/><polyline points="${p}" fill="none" stroke="#0098c8" stroke-width="2.5" stroke-linejoin="round"/><polyline points="${v.map((y,i)=>`${(i/(v.length-1)*300).toFixed(0)},${(126-y*.7).toFixed(0)}`).join(' ')}" fill="none" stroke="#ff6a4d" stroke-width="2" stroke-dasharray="4 4"/></svg>`})();
+const rosca=`<svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#eef2f5" stroke-width="6"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#0098c8" stroke-width="6" stroke-dasharray="62 38" stroke-dashoffset="25"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#ff6a4d" stroke-width="6" stroke-dasharray="22 78" stroke-dashoffset="-37"/><text x="21" y="23.5" text-anchor="middle" font-size="7" font-weight="800" fill="#0b1b2b">62%</text></svg>`;
+const TELAS=[
+ {t:'Business Intelligence',n:'01',h:'Painéis que se atualizam sozinhos.',p:'Os indicadores da empresa num só lugar, em tempo real: filtros por período e categoria, comparação com o período anterior, resumo executivo escrito automaticamente e modo apresentação.',tags:['Tempo real','Mais de 20 páginas','Modo apresentação','Comparativos'],
+  html:W('painel.suaempresa.com.br',`<div class="dash"><div class="k"><small>Vendas</small><b>R$ 1,8 mi</b><i>+12%</i></div><div class="k"><small>Pedidos</small><b>4.215</b><i>+8%</i></div><div class="k"><small>Ticket médio</small><b>R$ 427</b><i>+4%</i></div><div class="k"><small>Satisfação</small><b>92%</b><i>+3 p.p.</i></div><div class="ch">${linhaSVG}</div><div class="ch2">${rosca}</div><div class="ln">${[40,62,48,70,55,82,66,90,74,95,80,100].map(v=>`<i style="height:${v}%"></i>`).join('')}</div></div>`)},
+ {t:'Relatório automático',n:'02',h:'Relatórios em PDF que se escrevem sozinhos.',p:'Capa com a marca do cliente, resumo executivo, gráficos e tabelas, gerados em segundos a partir dos dados. Sem montar slide, sem copiar planilha.',tags:['PDF com a sua marca','25+ páginas em segundos','Cores do cliente'],
+  html:W('relatorio_novembro.pdf',`<div class="pdf"><div class="pg capa" style="left:6%;top:9%;transform:rotate(-6deg)"><div style="font-size:8px;opacity:.8;font-weight:700">RELATÓRIO MENSAL</div><div style="font-size:15px;font-weight:800;margin-top:6px;line-height:1.1">Resultados de novembro</div><div class="l" style="width:70%;margin-top:14px"></div><div class="l" style="width:50%"></div><div style="position:absolute;bottom:10px;left:10px;right:10px;display:flex;gap:5px">${['1,8 mi','4.215','92%'].map(x=>`<span style="flex:1;background:rgba(255,255,255,.18);border-radius:4px;padding:4px;font-size:8px;font-weight:800">${x}</span>`).join('')}</div></div><div class="pg" style="left:30%;top:13%;transform:rotate(2deg)"><div style="font-size:9px;font-weight:800">Resumo executivo</div><div class="l" style="width:92%"></div><div class="l" style="width:84%"></div><div class="l" style="width:88%"></div><div style="height:60px;margin-top:10px">${linhaSVG}</div><div class="l" style="width:70%"></div></div><div class="pg" style="left:53%;top:8%;transform:rotate(8deg)"><div style="font-size:9px;font-weight:800">Por região</div><div style="display:flex;flex-direction:column;gap:5px;margin-top:8px">${[90,72,60,48,35,24].map(v=>`<div style="height:8px;width:${v}%;border-radius:3px;background:#0098c8"></div>`).join('')}</div><div class="l" style="width:80%;margin-top:12px"></div><div class="l" style="width:66%"></div></div></div>`)},
+ {t:'Assistente com IA',n:'03',h:'Pergunte em português. Receba a resposta.',p:'Um assistente que conhece os dados da empresa: responde perguntas, explica os números em linguagem simples e gera o relatório em PDF quando você pede.',tags:['Responde na hora','Gera PDF','Linguagem simples'],
+  html:W('Assistente',`<div class="chat"><div class="bal eu">Quanto vendemos em novembro comparado a outubro?</div><div class="bal ia">Novembro fechou com <b>R$ 1,8 mi</b>, <b>12% acima</b> de outubro. O maior crescimento veio da região Sul (+21%).</div><div class="bal eu">Gera o relatório do mês com as cores da empresa</div><div class="bal ia">Pronto! O relatório tem 26 páginas.<div class="anexo"><i></i>relatorio_novembro.pdf · 26 páginas</div></div><div class="dig"><i></i><i></i><i></i></div></div>`)},
+ {t:'Mapa de dados',n:'04',h:'Onde o seu negócio acontece, no mapa.',p:'Clientes, vendas e atendimentos distribuídos por cidade e estado, num globo que gira e mostra os números de cada lugar.',tags:['Por cidade e estado','Interativo','Ranking'],
+  html:W('Distribuição geográfica',`<div class="glb"><canvas id="globo"></canvas><div class="rk"><div class="on"><span>São Paulo</span><b>1.240</b></div><div><span>Rio de Janeiro</span><b>520</b></div><div><span>Belo Horizonte</span><b>310</b></div><div><span>Curitiba</span><b>230</b></div><div><span>Recife</span><b>190</b></div><div><span>Porto Alegre</span><b>170</b></div></div></div>`)},
+ {t:'Automação e integrações',n:'05',h:'Sistemas conversando entre si.',p:'ERP, CRM, planilhas, loja virtual e WhatsApp ligados por API. Tarefas repetitivas viram rotina automática, com alertas quando algo sai do normal.',tags:['APIs','WhatsApp','Alertas preventivos','AWS'],
+  html:W('Integrações',`<div class="flx"><svg viewBox="0 0 400 250">${[[60,50,'ERP'],[60,125,'CRM'],[60,200,'Planilhas'],[340,60,'Painel'],[340,125,'WhatsApp'],[340,190,'Relatório']].map(([x,y,l],i)=>`<path class="fl" d="M${i<3?x+44:200+34} ${i<3?y:125} C ${i<3?150:270} ${i<3?y:125}, ${i<3?150:270} ${i<3?125:y}, ${i<3?200-34:x-44} ${i<3?125:y}" fill="none" stroke="${i<3?'#0098c8':'#ff6a4d'}" stroke-width="2"/>`).join('')}${[[60,50,'ERP'],[60,125,'CRM'],[60,200,'Planilhas'],[340,60,'Painel'],[340,125,'WhatsApp'],[340,190,'Relatório']].map(([x,y,l])=>`<rect x="${x-44}" y="${y-17}" width="88" height="34" rx="9" fill="#fff" stroke="#dfe7ee"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b1b2b" font-family="Plus Jakarta Sans,sans-serif">${l}</text>`).join('')}<circle cx="200" cy="125" r="34" fill="#0098c8"/><text x="200" y="121" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">SEUS</text><text x="200" y="134" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">DADOS</text></svg></div>`)},
+ {t:'Reuniões que viram relatório',n:'06',h:'Grave a reunião. Receba a análise.',p:'O sistema transcreve conversas e entrevistas, organiza por tema, guarda no banco e monta as análises e o relatório final. Quando você volta para a mesa, está pronto no painel.',tags:['Transcrição','Análise por tema','Relatório pronto'],
+  html:W('Gravando · 12:48',`<div class="reu"><div class="esq"><div class="mic"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></div><div class="onda">${ondas}</div><span style="font-size:11px;font-weight:800;color:var(--mut)">Transcrevendo ao vivo</span></div><div class="dir"><div><b>Entrevistador</b>O que mais chama sua atenção no produto?</div><div class="r"><b>Entrevistado</b>A facilidade. Em dois cliques eu tenho o relatório pronto.<br><span class="chip3">Tema: facilidade de uso</span></div><div><b>Entrevistador</b>E o que poderia melhorar?</div><div class="r"><b>Entrevistado</b>Queria integrar com o nosso CRM.<br><span class="chip3">Tema: integrações</span></div></div></div>`)}
+];
+const N=TELAS.length,anel=document.getElementById('anel'),cena=document.getElementById('cena'),txt=document.getElementById('txt'),pontos=document.getElementById('pontos');
+txt.innerHTML=TELAS.map((s,i)=>`<div class="passo${i?'':' on'}"><small><b>${s.n}</b>${s.t}</small><h2>${s.h}</h2><p>${s.p}</p><ul>${s.tags.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+anel.innerHTML=TELAS.map(s=>`<div class="tela">${s.html}</div>`).join('');
+pontos.innerHTML=TELAS.map((s,i)=>`<button type="button" aria-label="${s.t}"></button>`).join('');
+const telas=[...anel.children],passos=[...txt.children],bts=[...pontos.children],vit=document.getElementById('vitrine'),prog=document.getElementById('prog');
+let Wd=560,Hd=380,Rz=600;
+let Sc=1;function medir(){const r=cena.getBoundingClientRect();Wd=600;Hd=400;Sc=Math.min(1.03,r.width*.86/Wd,r.height*.8/Hd);Rz=Math.round(Wd/2/Math.tan(Math.PI/N)+40);telas.forEach(t=>{t.style.setProperty('--w',Wd+'px');t.style.setProperty('--h',Hd+'px')})}
+let alvo=0,atual=0,mx=0,my=0,cur=-1;
+function progresso(){const r=vit.getBoundingClientRect(),tot=vit.offsetHeight-window.innerHeight;return Math.min(1,Math.max(0,-r.top/Math.max(1,tot)))}
+function quadro(){atual+=(alvo-atual)*.09;
+  const a=atual*(N-1)*(360/N);
+  anel.style.transform=`scale3d(${Sc},${Sc},${Sc}) translateZ(${-Rz}px) rotateX(${-6+my*4}deg) rotateY(${-a+mx*8}deg)`;
+  telas.forEach((t,i)=>{const ang=i*360/N;t.style.transform=`rotateY(${ang}deg) translateZ(${Rz}px)`;let d=Math.abs(((ang-a)%360+540)%360-180);t.style.filter=d<30?'none':`blur(${Math.min(3,d/60)}px) saturate(.8)`;t.style.opacity=Math.max(.14,1-d/85).toFixed(2)});
+  const k=Math.round(atual*(N-1));if(k!==cur){cur=k;passos.forEach((p,i)=>p.classList.toggle('on',i===k));bts.forEach((b,i)=>b.classList.toggle('on',i===k))}
+  prog.style.width=(atual*100).toFixed(1)+'%';requestAnimationFrame(quadro)}
+window.addEventListener('scroll',()=>{alvo=progresso()},{passive:true});
+window.addEventListener('resize',()=>{medir();alvo=progresso()});
+cena.addEventListener('pointermove',e=>{const r=cena.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+cena.addEventListener('pointerleave',()=>{mx=0;my=0});
+bts.forEach((b,i)=>b.onclick=()=>{const tot=vit.offsetHeight-window.innerHeight;window.scrollTo({top:vit.offsetTop+tot*(i/(N-1))+2,behavior:'smooth'})});
+medir();alvo=progresso();atual=alvo;quadro();
+
+/* globo de pontos na tela do mapa */
+{const cv=document.getElementById('globo'),ctx=cv.getContext('2d');let a=0;const P=[];for(let i=0;i<420;i++){const y=1-i/419*2,r=Math.sqrt(1-y*y),t=i*2.39996;P.push([Math.cos(t)*r,y,Math.sin(t)*r])}
+ const C=[[-.38,.37],[-.4,.4],[-.33,.34],[-.45,.43],[-.25,.14],[-.5,.52]];
+ const g=()=>{const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w){requestAnimationFrame(g);return}if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);const R=Math.min(w,h)*.4,cx=w/2,cy=h/2;a+=.004;
+  for(const[x0,y0,z0]of P){const x=x0*Math.cos(a)-z0*Math.sin(a),z=x0*Math.sin(a)+z0*Math.cos(a);ctx.fillStyle=z>0?`rgba(0,152,200,${.25+z*.6})`:'rgba(0,152,200,.08)';ctx.beginPath();ctx.arc(cx+x*R,cy+y0*R,z>0?1.6:1,0,6.3);ctx.fill()}
+  C.forEach(([lo,la],i)=>{const x0=Math.cos(la)*Math.sin(lo+1.9),z0=Math.cos(la)*Math.cos(lo+1.9),y0=Math.sin(la);const x=x0*Math.cos(a)-z0*Math.sin(a),z=x0*Math.sin(a)+z0*Math.cos(a);if(z>0){ctx.fillStyle=i?'#0098c8':'#ff6a4d';ctx.beginPath();ctx.arc(cx+x*R,cy+y0*R,i?3.5:5,0,6.3);ctx.fill()}});
+  requestAnimationFrame(g)};g()}
+
+/* funções já construídas */
+const CARDS=[
+ ['M4 20V10M10 20V4M16 20v-7M22 20H2','Business Intelligence em tempo real','Painel com dezenas de páginas, filtros, comparativos e resumo executivo automático, ligado direto ao banco do cliente.','Indicadores <b>atualizados a cada lançamento</b>'],
+ ['M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4','Relatório analítico automático','O próprio cliente gera um PDF completo com capa, gráficos e tabelas, nas cores da marca dele.','<b>Mais de 25 páginas</b> em segundos'],
+ ['M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z','Assistente que entende perguntas','Responde em português sobre os dados da empresa, explica as métricas e monta relatórios sob pedido, sem expor as regras de cálculo.','<b>Centenas de perguntas</b> respondidas na hora'],
+ ['M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z','Índice de reputação e alertas','Uma nota de 0 a 100 que resume o período, termômetro de risco e alertas quando algo foge do padrão.','Aviso <b>antes</b> de o problema crescer'],
+ ['M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18','Apresentações em 3D','O mesmo relatório transformado numa apresentação imersiva, com cenas em 3D e números animados, para reuniões com diretoria.','Impacto <b>na reunião</b>'],
+ ['M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3','Reuniões e entrevistas que viram dados','Gravação, transcrição e análise por tema, com exclusão de entrevistas e relatório final pronto no painel.','<b>Relatório pronto</b> quando a reunião acaba']
+];
+document.getElementById('cards').innerHTML=CARDS.map(([d,h,p,r])=>`<div class="cd"><div class="ic"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></div><h3>${h}</h3><p>${p}</p><div class="res">${r}</div></div>`).join('');
+
+/* altura do cabeçalho do site, para o palco 3D grudar logo abaixo dele */
+const hh=()=>{const h=document.querySelector('.st-header');const cs=h&&getComputedStyle(h);const v=h&&cs&&(cs.position==='sticky'||cs.position==='fixed')?h.offsetHeight:0;document.documentElement.style.setProperty('--hh',v+'px')};hh();setTimeout(hh,600);setTimeout(hh,1500);window.addEventListener('resize',hh);
+/* formulário: abre o WhatsApp com a mensagem pronta */
+document.getElementById('fm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=k=>(f.elements[k].value||'').trim();
+  const t=`Olá! Vim pelo site da Santana Tech.\nNome: ${v('nome')}${v('empresa')?'\nEmpresa: '+v('empresa'):''}\nQuero: ${v('serv')}${v('msg')?'\n\n'+v('msg'):''}`;
+  window.open('https://wa.me/5511956919990?text='+encodeURIComponent(t),'_blank','noopener')});
+document.getElementById('fmEmail').addEventListener('click',()=>{const f=document.getElementById('fm');if(!f.reportValidity())return;const v=k=>(f.elements[k].value||'').trim();
+  const t=`Nome: ${v('nome')}\nEmpresa: ${v('empresa')||'Não informado'}\nE-mail: ${v('email')||'Não informado'}\nQuero: ${v('serv')}\n\n${v('msg')}`;
+  location.href='mailto:comercial@santanatechsp.com.br?cc='+encodeURIComponent('douglas@santanatechsp.com.br')+'&subject='+encodeURIComponent('Orçamento ('+v('serv')+') - '+v('nome'))+'&body='+encodeURIComponent(t)});
+}
 </script>
 <script src="/js/components.js"></script>
 </body>
