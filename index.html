@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://santanatechsp.com.br/assets/capa-santana-tech.jpg">
 <link rel="stylesheet" href="/css/components.css">
 <link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/painel.css">
+<link rel="stylesheet" href="/css/institucional.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -97,42 +97,56 @@
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <div id="site-header"></div>
 <main id="conteudo">
-<section class="topo-dados">
+<section class="inst-topo">
   <div class="container">
-    <div class="topo-texto">
-      <div>
-        <span class="etiqueta">Dados, sistemas e sites · São Paulo</span>
-        <h1>Os números da sua empresa em <span class="grad-texto">um painel que qualquer pessoa entende.</span></h1>
-        <p class="lead">Reunimos as informações que hoje estão espalhadas em planilhas, sistemas e vendas online e mostramos tudo em gráficos claros, que se atualizam sozinhos. Assim você sabe o que está indo bem, o que precisa de atenção e onde agir.</p>
+    <div>
+      <span class="etiqueta">Santana Tech · Tecnologia desde 2016</span>
+      <h1>Tecnologia sob medida para a sua empresa <span class="grad-texto">crescer com organização.</span></h1>
+      <p class="lead">Somos uma empresa de tecnologia de São Paulo. Criamos sites, sistemas, automações com inteligência artificial e painéis de dados, sempre pensados para a rotina de cada cliente.</p>
+      <div class="acoes">
+        <a class="btn btn-azul" href="#contato">Solicitar orçamento</a>
+        <a class="btn btn-contorno" href="#servicos">Conhecer os serviços</a>
       </div>
-      <div>
-        <div class="acoes">
-          <a class="btn btn-azul" href="https://wa.me/5511956919990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20um%20painel%20com%20os%20dados%20da%20minha%20empresa." target="_blank" rel="noopener noreferrer"><img src="/assets/whatsapp-branco.png" alt="" width="20" height="20">Quero um painel assim</a>
-          <a class="btn btn-contorno" href="#graficos">Entender os gráficos</a>
-        </div>
-        <ul class="checks"><li>Feito com os seus dados</li><li>Atualização automática</li><li>No computador e no celular</li></ul>
+      <div class="inst-selos">
+        <div><strong>Desde 2016</strong><span>criando tecnologia</span></div>
+        <div><strong>5,0 <span class="estrelas" aria-hidden="true">★★★★★</span></strong><span>nota no Google</span></div>
+        <div><strong>São Paulo</strong><span>atendemos todo o Brasil</span></div>
       </div>
     </div>
 
-    <div class="painel-wrap">
-      <div class="painel" id="painel" role="img" aria-label="Exemplo de painel de vendas com indicadores, gráfico de faturamento e meta, vendas por canal e por categoria.">
-        <div class="painel-barra">
-          <div class="pontos"><i></i><i></i><i></i></div>
-          <strong>Painel de vendas</strong><small>Empresa de demonstração</small>
-          <div class="filtros"><span class="filtro">30 dias</span><span class="filtro ativo">12 meses</span><span class="filtro">Todas as lojas</span><span class="ao-vivo">Atualizado hoje, 08:00</span></div>
-        </div>
-        <div class="painel-corpo">
-          <div class="kpis-linha" id="kpis"></div>
-          <div class="graficos-grade">
-            <div class="g-card"><header><h3>Faturamento x meta</h3><small>R$ mil por mês</small></header><div class="g-area"><canvas id="g-receita"></canvas></div>
-              <p class="leitura"><b>Como ler:</b> cada barra é um mês; a linha tracejada é a meta. A barra azul forte é o mês atual.</p></div>
-            <div class="g-card"><header><h3>De onde vêm as vendas</h3><small>novembro</small></header><div class="g-area"><canvas id="g-rosca"></canvas></div></div>
-            <div class="g-card"><header><h3>Por categoria</h3><small>vendas e margem</small></header><div class="g-area"><canvas id="g-categorias"></canvas></div></div>
+    <div class="vitrine" id="vitrine" aria-hidden="true">
+      <div class="vitrine-giro" id="vitrine-giro">
+        <div class="tela tela-site">
+          <div class="tela-barra"><i></i><i></i><i></i><span>suaempresa.com.br</span></div>
+          <div class="site-corpo">
+            <div class="site-menu"><b>Sua Empresa</b><div><i></i><i></i><i></i></div></div>
+            <div class="site-hero">
+              <div><h4>Seu negócio bem apresentado na internet</h4><p>Serviços, fotos, localização e contato em um só lugar.</p><span class="mini-btn">Fale no WhatsApp</span></div>
+              <div class="site-foto"></div>
+            </div>
+            <div class="site-cards"><div><i></i><b></b></div><div><i></i><b></b></div><div><i></i><b></b></div></div>
           </div>
         </div>
+        <div class="tela tela-painel">
+          <div class="tela-barra"><i></i><i></i><i></i><span>Painel de resultados</span></div>
+          <div class="painel-mini">
+            <div class="kp"><div><span>Vendas</span><b>R$ 1,19 mi</b><em>▲ 4,6%</em></div><div><span>Pedidos</span><b>6.142</b><em>▲ 3,7%</em></div><div><span>Meta</span><b>103%</b><em>batida</em></div></div>
+            <div class="area"><canvas id="vit-grafico"></canvas></div>
+          </div>
+        </div>
+        <div class="tela tela-chat">
+          <div class="tela-barra"><i></i><i></i><i></i><span>Atendimento automático</span></div>
+          <div class="chat-corpo" id="chat">
+            <div class="balao cli">Oi! Vocês fazem entrega hoje?<small>09:41</small></div>
+            <div class="balao bot">Olá! Fazemos sim, até as 18h. Quer que eu já separe o seu pedido?<small>09:41</small></div>
+            <div class="balao cli">Quero, por favor!<small>09:42</small></div>
+          </div>
+        </div>
+        <span class="tela-rotulo r-site">Sites</span>
+        <span class="tela-rotulo r-painel">Dados e dashboards</span>
+        <span class="tela-rotulo r-chat">IA e WhatsApp</span>
       </div>
     </div>
-    <p class="painel-nota">Exemplo montado com números de uma empresa fictícia. O seu painel é criado com os dados reais da sua empresa.</p>
   </div>
 </section>
 
@@ -140,32 +154,20 @@
   <div class="container"><b>Tecnologias:</b><span>Python</span><span>PHP</span><span>JavaScript</span><span>Bancos de dados</span><span>APIs</span><span>AWS</span><span>Inteligência Artificial</span></div>
 </div>
 
-<section class="apres" id="graficos" aria-label="Os gráficos explicados">
-  <div class="apres-trilho">
-    <div class="apres-palco container">
-      <div class="apres-txt">
-        <div class="troca" id="apres-troca">
-          <span class="apres-passo" id="apres-passo"></span>
-          <h2 id="apres-titulo"></h2>
-          <p id="apres-texto"></p>
-          <ul id="apres-lista"></ul>
-        </div>
-        <div class="apres-pontos" id="apres-pontos"></div>
-      </div>
-      <div class="apres-cena"><div class="anel" id="anel"><div class="anel-giro" id="anel-giro"></div><div class="sombra-chao"></div></div></div>
+<section class="secao" id="quem-somos">
+  <div class="container quem">
+    <div class="quem-texto">
+      <span class="etiqueta">Quem somos</span>
+      <h2 style="font-size:clamp(30px,3.6vw,44px);margin-bottom:18px">Uma empresa de tecnologia que fala a sua língua.</h2>
+      <p>A <strong>Santana Tech</strong> nasceu em 2016 com um objetivo simples: levar tecnologia de qualidade para empresas de todos os tamanhos, sem complicação.</p>
+      <p>Antes de desenvolver, entendemos como a sua empresa funciona. Depois, entregamos a solução em etapas, explicando tudo em linguagem clara, e continuamos ao seu lado depois da entrega.</p>
+      <div class="acoes" style="margin-top:26px"><a class="btn btn-contorno" href="/sobre/">Conheça a nossa história</a></div>
     </div>
-  </div>
-</section>
-
-<section class="secao">
-  <div class="container">
-    <div class="titulo"><span class="etiqueta">Por que a Santana Tech</span><h2>Tecnologia feita sob medida, com atendimento direto.</h2>
-      <p>Você conversa com quem desenvolve. Explicamos cada etapa em linguagem simples e entregamos algo que a sua equipe consegue usar no dia a dia.</p></div>
-    <div class="confianca">
-      <div class="revela"><strong>Desde 2016</strong><span>desenvolvendo sistemas, sites e automações</span></div>
-      <div class="revela"><strong>5,0 no Google</strong><span>nota dada pelos nossos clientes</span></div>
-      <div class="revela"><strong>Seus dados</strong><span>ficam com você, com acesso protegido por senha</span></div>
-      <div class="revela"><strong>Sob medida</strong><span>nada de modelo pronto: cada projeto segue a sua rotina</span></div>
+    <div class="pilares">
+      <div class="pilar revela"><b>01</b><div><h3>Feito sob medida</h3><p>Nada de modelo pronto. Cada projeto segue o processo e os objetivos da sua empresa.</p></div></div>
+      <div class="pilar revela"><b>02</b><div><h3>Atendimento direto</h3><p>Você conversa com quem desenvolve, sem intermediários e sem termos técnicos.</p></div></div>
+      <div class="pilar revela"><b>03</b><div><h3>Transparência</h3><p>Escopo, prazo e valor combinados antes de começar, com entregas acompanhadas por você.</p></div></div>
+      <div class="pilar revela"><b>04</b><div><h3>Suporte contínuo</h3><p>Depois da entrega, seguimos cuidando da manutenção, da segurança e das melhorias.</p></div></div>
     </div>
   </div>
 </section>
@@ -297,7 +299,7 @@
 <div id="site-footer"></div>
 <script src="/js/chart.umd.js" defer></script>
 <script src="/js/painel-demo.js" defer></script>
-<script src="/js/home-painel.js" defer></script>
+<script src="/js/home-inst.js" defer></script>
 <script src="/js/site.js" defer></script>
 <script>
 (function () {
