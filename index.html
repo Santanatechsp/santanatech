@@ -1,502 +1,335 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Santana Tech — Automação, IA e sistemas sob medida</title>
-<meta name="description" content="Santana Tech: automação de processos, inteligência artificial, sistemas sob medida, integrações e dados para a sua empresa crescer. São Paulo e todo o Brasil. Atendimento direto com quem desenvolve.">
-<style>
-:root{
-  --azul:#0098c8; --azul-forte:#0081ab; --azul-escuro:#00566f;
-  --azul-claro:#eaf7fc; --azul-gelo:#f5fbfe; --azul-medio:#bfe8f5;
-  --tinta:#0b1418; --texto:#1b1f24; --cinza:#5a6169; --linha:#e4eaee;
-  --branco:#fff;
-  --grad:linear-gradient(135deg,#00c0f0 0%,#0098c8 45%,#00668a 100%);
-  --grad-escuro:linear-gradient(160deg,#07242e 0%,#0b323f 55%,#06222c 100%);
-  --raio:20px;
-  --largura:1180px;
-  --s1:0 1px 2px rgba(11,13,16,.05),0 10px 30px rgba(0,72,102,.08);
-  --s2:0 30px 80px rgba(0,72,102,.18);
-  --glow:0 14px 40px rgba(0,152,200,.40);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:var(--texto);background:var(--branco);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
-a{color:var(--azul-forte);text-decoration:none}
-h1,h2,h3{color:var(--tinta);line-height:1.1;margin:0;letter-spacing:-.025em}
-p{margin:0}
-.container{width:min(calc(100% - 40px),var(--largura));margin:0 auto}
-.grad-txt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* ---------- Botões ---------- */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:14px;border:1px solid transparent;font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
-.btn-azul{background:var(--grad);color:#fff;box-shadow:var(--glow)}
-.btn-azul:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(0,152,200,.5)}
-.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.25)}
-.btn-ghost:hover{transform:translateY(-2px);border-color:#fff}
-.btn-contorno{background:#fff;color:var(--tinta);border-color:var(--linha);box-shadow:var(--s1)}
-.btn-contorno:hover{transform:translateY(-2px);border-color:var(--azul)}
-
-/* ---------- Header ---------- */
-header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
-header.solido{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--linha)}
-.head-in{display:flex;align-items:center;gap:20px;height:72px;width:min(calc(100% - 40px),1280px);margin:0 auto}
-.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.03em;color:#fff;transition:color .3s}
-header.solido .logo{color:var(--tinta)}
-.logo .mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;box-shadow:var(--glow);flex:none}
-.logo .mark svg{width:20px;height:20px}
-.nav{margin-left:auto;display:flex;align-items:center;gap:28px}
-.nav a{font-size:15px;font-weight:600;color:rgba(255,255,255,.85);transition:color .2s}
-header.solido .nav a{color:var(--texto)}
-.nav a:hover{color:var(--azul)}
-.nav .wpp{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff!important;padding:10px 18px;border-radius:12px;box-shadow:var(--glow)}
-.menu-btn{display:none;margin-left:auto;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
-.menu-btn span{width:24px;height:2px;background:#fff;border-radius:2px;transition:background .3s}
-header.solido .menu-btn span{background:var(--tinta)}
-
-/* ---------- HERO cinematográfico ---------- */
-.hero{position:relative;min-height:100vh;background:var(--grad-escuro);color:#fff;overflow:hidden;display:flex;align-items:center;padding:120px 0 80px}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 60% 30%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 90% 80% at 60% 30%,#000 10%,transparent 72%)}
-.hero .brilho{position:absolute;width:820px;height:820px;right:-200px;top:-260px;background:radial-gradient(circle,rgba(0,192,240,.28) 0%,rgba(0,152,200,.08) 42%,transparent 70%);pointer-events:none}
-.hero .brilho2{position:absolute;width:600px;height:600px;left:-220px;bottom:-280px;background:radial-gradient(circle,rgba(0,152,200,.22) 0%,transparent 68%);pointer-events:none}
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:24px}
-.pill .dot{width:8px;height:8px;border-radius:50%;background:#2ee6b6;box-shadow:0 0 0 4px rgba(46,230,182,.2)}
-.hero h1{font-size:clamp(40px,5.6vw,70px);letter-spacing:-.04em;margin-bottom:22px;color:#fff}
-.hero .lead{font-size:clamp(18px,1.6vw,21px);color:rgba(255,255,255,.82);max-width:560px;margin-bottom:34px}
-.hero .acoes{display:flex;flex-wrap:wrap;gap:14px}
-.hero .sub{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:rgba(255,255,255,.72)}
-.hero .sub b{color:#fff}
-.hero .sub span{display:inline-flex;align-items:center;gap:8px}
-.hero .sub span::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--grad);color:#fff;font-size:11px}
-
-/* cena 3D do hero */
-.cena{position:relative;height:460px;perspective:1600px}
-.cena-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s ease-out;transform:rotateX(6deg) rotateY(-16deg)}
-.card3d{position:absolute;border-radius:16px;background:rgba(255,255,255,.98);color:var(--texto);box-shadow:0 50px 100px rgba(0,0,0,.4);overflow:hidden}
-.app{left:4%;top:22px;width:88%;height:360px}
-.app .barra{display:flex;align-items:center;gap:7px;height:40px;padding:0 15px;background:var(--azul-gelo);border-bottom:1px solid var(--linha)}
-.app .barra i{width:11px;height:11px;border-radius:50%;background:#d3dde3}
-.app .barra i:first-child{background:var(--azul)}.app .barra i:nth-child(2){background:var(--azul-medio)}
-.app .barra span{margin-left:10px;font-size:11px;color:var(--cinza);background:#fff;border:1px solid var(--linha);border-radius:7px;padding:3px 10px}
-.app .corpo{display:grid;grid-template-columns:96px 1fr;height:calc(100% - 40px)}
-.app .menu{border-right:1px solid var(--linha);padding:14px 10px;display:grid;gap:9px;align-content:start}
-.app .menu b{height:9px;border-radius:5px;background:#e8eef2}.app .menu b:first-child{background:var(--grad);width:85%}
-.app .main{padding:16px;display:grid;gap:13px;align-content:start}
-.app .tt{font-size:13px;font-weight:700}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.kpi{padding:10px;border-radius:10px;border:1px solid var(--linha);background:var(--azul-gelo)}
-.kpi small{display:block;font-size:9px;color:var(--cinza);text-transform:uppercase;letter-spacing:.06em}
-.kpi strong{font-size:16px}
-.graf{display:flex;align-items:flex-end;gap:7px;height:96px;padding:12px;border-radius:10px;border:1px solid var(--linha)}
-.graf i{flex:1;border-radius:5px 5px 0 0;background:var(--grad);opacity:.85;animation:sobe 1.2s ease both}
-@keyframes sobe{from{height:0!important;opacity:0}}
-.chip{position:absolute;display:flex;align-items:center;gap:9px;background:#fff;color:var(--texto);border-radius:13px;padding:11px 14px;box-shadow:0 20px 45px rgba(0,0,0,.28);font-size:13px;font-weight:700}
-.chip .ic{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#fff;flex:none}
-.chip.c1{right:-4%;top:-6px;animation:flut 4.5s ease-in-out infinite}
-.chip.c2{left:-6%;bottom:30px;animation:flut 5.5s ease-in-out infinite .6s}
-.chip small{display:block;font-weight:600;color:var(--cinza);font-size:11px}
-@keyframes flut{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-
-/* ---------- Faixa marquee ---------- */
-.faixa{background:var(--tinta);color:#fff;padding:18px 0;overflow:hidden;white-space:nowrap}
-.marq{display:inline-flex;gap:42px;animation:corre 26s linear infinite;font-weight:700;letter-spacing:.02em;font-size:15px;color:rgba(255,255,255,.72)}
-.marq span{display:inline-flex;align-items:center;gap:42px}
-.marq span::after{content:"◆";color:var(--azul)}
-@keyframes corre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ---------- Seções ---------- */
-.secao{padding:100px 0;position:relative}
-.cab{max-width:720px;margin:0 auto 56px;text-align:center}
-.etq{display:inline-flex;align-items:center;gap:9px;color:var(--azul-forte);font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
-.etq::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--grad)}
-.cab h2{font-size:clamp(30px,4vw,46px);margin-bottom:16px}
-.cab p{color:var(--cinza);font-size:18px}
-
-/* reveal */
-.rev{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.rev.on{opacity:1;transform:none}
-.rev.d1{transition-delay:.08s}.rev.d2{transition-delay:.16s}.rev.d3{transition-delay:.24s}.rev.d4{transition-delay:.32s}.rev.d5{transition-delay:.40s}
-
-/* serviços */
-.servicos{background:var(--azul-gelo)}
-.grid-serv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.serv{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:30px;box-shadow:var(--s1);transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden}
-.serv::after{content:"";position:absolute;inset:0;border-radius:var(--raio);padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
-.serv:hover{transform:translateY(-6px);box-shadow:var(--s2)}
-.serv:hover::after{opacity:1}
-.serv .ic{width:56px;height:56px;border-radius:15px;background:var(--grad);display:grid;place-items:center;color:#fff;margin-bottom:18px;box-shadow:var(--glow)}
-.serv .ic svg{width:28px;height:28px}
-.serv h3{font-size:21px;margin-bottom:10px}
-.serv p{color:var(--cinza);font-size:15.5px}
-.serv .tag{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--azul-forte)}
-.serv.destaque{background:var(--grad-escuro);border-color:transparent}
-.serv.destaque h3,.serv.destaque p{color:#fff}.serv.destaque p{color:rgba(255,255,255,.8)}
-.serv.destaque .tag{color:#7fe3ff}
-.serv.destaque .ic{background:rgba(255,255,255,.14);box-shadow:none}
-
-/* como funciona */
-.passos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:p}
-.passo{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:24px 18px;position:relative}
-.passo .n{width:38px;height:38px;border-radius:11px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:14px;box-shadow:var(--glow)}
-.passo h4{margin:0 0 6px;font-size:16px;color:var(--tinta)}
-.passo p{font-size:13.5px;color:var(--cinza)}
-
-/* capacidades (abstraído) */
-.cap{background:var(--grad-escuro);color:#fff}
-.cap .cab h2,.cap .cab p{color:#fff}.cap .cab p{color:rgba(255,255,255,.75)}
-.cap .cab .etq{color:#7fe3ff}.cap .cab .etq::before{background:#7fe3ff}
-.grid-cap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.capi{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;transition:transform .3s,background .3s}
-.capi:hover{transform:translateY(-5px);background:rgba(255,255,255,.09)}
-.capi .ic{font-size:22px;margin-bottom:12px}
-.capi h4{color:#fff;font-size:17px;margin-bottom:7px}
-.capi p{color:rgba(255,255,255,.72);font-size:14.5px}
-.stack{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px}
-.stack span{font-size:13px;font-weight:700;color:rgba(255,255,255,.9);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 16px}
-
-/* projetos */
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.proj{border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);box-shadow:var(--s1);background:#fff;transition:transform .3s,box-shadow .3s}
-.proj:hover{transform:translateY(-6px);box-shadow:var(--s2)}
-.proj .capa{height:170px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:26px;font-weight:800;letter-spacing:-.02em;position:relative}
-.proj .capa::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 60%)}
-.proj .txt{padding:20px}
-.proj .txt h4{font-size:18px;margin-bottom:6px}
-.proj .txt p{font-size:14px;color:var(--cinza)}
-.proj .txt .tag{font-size:12px;font-weight:800;color:var(--azul-forte);text-transform:uppercase;letter-spacing:.05em}
-
-/* recorrência */
-.mensal{background:var(--azul-gelo)}
-.mensal-box{background:#fff;border:1px solid var(--linha);border-radius:24px;padding:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;box-shadow:var(--s2);position:relative;overflow:hidden}
-.mensal-box::before{content:"";position:absolute;width:420px;height:420px;right:-160px;bottom:-200px;background:radial-gradient(circle,rgba(0,152,200,.12),transparent 70%)}
-.mensal-box h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
-.mensal-box p{color:var(--cinza);margin-bottom:20px}
-.mensal-lista{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.mensal-lista li{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:15.5px}
-.mensal-lista li::before{content:"✓";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--grad);color:#fff;font-size:13px}
-
-/* contato */
-.contato{background:var(--grad-escuro);color:#fff}
-.contato .cab h2,.contato .cab p{color:#fff}.contato .cab p{color:rgba(255,255,255,.78)}
-.contato .cab .etq{color:#7fe3ff}.contato .cab .etq::before{background:#7fe3ff}
-.form{max-width:680px;margin:0 auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:34px}
-.form .linha{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.form label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:rgba(255,255,255,.85)}
-.form input,.form select,.form textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:13px 15px;color:#fff;font-size:15px;font-family:inherit}
-.form input::placeholder,.form textarea::placeholder{color:rgba(255,255,255,.5)}
-.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(0,152,200,.25)}
-.form select option{color:#111}
-.form .full{margin-bottom:16px}
-.form .btn{width:100%}
-.contato-diretos{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:center;margin-top:30px;font-size:15px}
-.contato-diretos a{color:#fff;display:inline-flex;align-items:center;gap:9px}
-.contato-diretos a b{color:#7fe3ff}
-
-/* footer */
-footer{background:var(--tinta);color:rgba(255,255,255,.7);padding:56px 0 28px}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:34px}
-.foot-grid strong{color:#fff;display:block;margin-bottom:14px;font-size:15px}
-.foot-grid a{display:block;color:rgba(255,255,255,.7);margin-bottom:9px;font-size:14px}
-.foot-grid a:hover{color:#fff}
-.foot-base{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
-
-/* whats flutuante */
-.wfloat{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.5);animation:pulso 2.4s infinite}
-.wfloat svg{width:32px;height:32px;fill:#fff}
-@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-
-/* barra progresso topo */
-.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:70;transition:width .1s}
-
-@media(max-width:900px){
-  .nav{display:none}.menu-btn{display:flex}
-  .hero-grid,.mensal-box{grid-template-columns:1fr}.cena{height:380px;margin-top:10px}
-  .grid-serv,.grid-cap,.proj-grid{grid-template-columns:1fr}
-  .passos{grid-template-columns:1fr 1fr}
-  .form .linha{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr 1fr}
-  .secao{padding:70px 0}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.rev{opacity:1;transform:none}.cena-in{transform:none}}
-</style>
-</head>
-<body>
-
-<div class="prog" id="prog"></div>
-
-<header id="head">
-  <div class="head-in">
-    <a class="logo" href="#topo">
-      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-8"/></svg></span>
-      Santana&nbsp;Tech
-    </a>
-    <nav class="nav">
-      <a href="#servicos">Serviços</a>
-      <a href="#capacidades">O que resolvemos</a>
-      <a href="#como">Como funciona</a>
-      <a href="#mensal">Parceria mensal</a>
-      <a class="wpp" href="https://wa.me/5511956919990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.9.9.9-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 01-1.9-1.2 7.2 7.2 0 01-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.4c.1-.2.2-.3.2-.5s0-.3 0-.4-.5-1.3-.7-1.7-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3A2.8 2.8 0 006 9.3c0 1.6 1.2 3.2 1.4 3.4s2.3 3.6 5.6 5c.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.4-.6 1.6-1.1s.2-1 .2-1.1-.2-.2-.5-.3z"/></svg>
-        WhatsApp
-      </a>
-    </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="hero" id="topo">
-  <span class="brilho"></span><span class="brilho2"></span>
-  <div class="container hero-grid">
-    <div>
-      <span class="pill"><span class="dot"></span> Automação é a prioridade nº 1 das empresas em 2027</span>
-      <h1>Tecnologia sob medida que <span class="grad-txt">vira resultado</span>.</h1>
-      <p class="lead">Automação, inteligência artificial, sistemas e integrações — feitos de ponta a ponta para a sua empresa parar de perder tempo com processo manual.</p>
-      <div class="acoes">
-        <a class="btn btn-azul" href="https://wa.me/5511956919990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Solicitar orçamento</a>
-        <a class="btn btn-ghost" href="#capacidades">Ver o que resolvemos</a>
-      </div>
-      <div class="sub">
-        <span><b>Atendimento direto</b>&nbsp;com quem desenvolve</span>
-        <span>Do <b>site</b> ao <b>sistema crítico</b></span>
-        <span>SP e todo o <b>Brasil</b></span>
-      </div>
-    </div>
-
-    <div class="cena" id="cena">
-      <div class="cena-in" id="cenaIn">
-        <div class="card3d app">
-          <div class="barra"><i></i><i></i><i></i><span>app.suaempresa.com.br</span></div>
-          <div class="corpo">
-            <div class="menu"><b></b><b></b><b></b><b></b><b></b></div>
-            <div class="main">
-              <div class="tt">Painel da operação</div>
-              <div class="kpis">
-                <div class="kpi"><small>Processos</small><strong>automatizados</strong></div>
-                <div class="kpi"><small>Tempo</small><strong>-70%</strong></div>
-                <div class="kpi"><small>Status</small><strong>online</strong></div>
-              </div>
-              <div class="graf"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:65%"></i><i style="height:95%"></i><i style="height:78%"></i></div>
-            </div>
-          </div>
-        </div>
-        <div class="chip c1"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 3v18M3 12h18"/></svg></span><div>Automação<small>rodando 24/7</small></div></div>
-        <div class="chip c2"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><div>IA aplicada<small>ao seu processo</small></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAIXA -->
-<div class="faixa"><div class="marq"><span>Sistemas sob medida · Automação com IA · Chatbot no WhatsApp · Integração de sistemas · Dashboards &amp; BI · Nuvem AWS · Sites &amp; landing pages · </span><span>Sistemas sob medida · Automação com IA · Chatbot no WhatsApp · Integração de sistemas · Dashboards &amp; BI · Nuvem AWS · Sites &amp; landing pages · </span></div></div>
-
-<!-- SERVIÇOS -->
-<section class="secao servicos" id="servicos">
-  <div class="container">
-    <div class="cab rev"><span class="etq">Serviços</span><h2>O que a Santana Tech faz pela sua empresa</h2><p>Do problema à solução pronta — com tecnologia que funciona no dia a dia e escala quando você cresce.</p></div>
-    <div class="grid-serv">
-      <div class="serv destaque rev d1">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-        <h3>Automação com IA &amp; WhatsApp</h3>
-        <p>Tarefas repetitivas rodando sozinhas, chatbot inteligente no WhatsApp, leitura de documentos e respostas automáticas. Menos retrabalho, mais tempo pro que importa.</p>
-        <span class="tag">Prioridade nº 1 em 2027</span>
-      </div>
-      <div class="serv rev d2">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
-        <h3>Sistemas sob medida</h3>
-        <p>Sistemas web feitos pro seu processo: cadastros, pedidos, estoque, agenda, ordens de serviço e relatórios. Chega de depender de planilha.</p>
-        <span class="tag">Sistema web</span>
-      </div>
-      <div class="serv rev d3">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <h3>Integração de sistemas</h3>
-        <p>Seu ERP, CRM, loja virtual, planilhas e WhatsApp conversando entre si via API. Os dados fluem sem ninguém digitar duas vezes.</p>
-        <span class="tag">APIs &amp; integrações</span>
-      </div>
-      <div class="serv rev d1">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 4-6"/></svg></div>
-        <h3>Dados &amp; dashboards (BI)</h3>
-        <p>Tratamento de dados, automação de planilhas e painéis que mostram o que importa em tempo real. Decisão baseada em número, não em achismo.</p>
-        <span class="tag">Business Intelligence</span>
-      </div>
-      <div class="serv rev d2">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 17a4 4 0 010-8 5 5 0 019.6-1.3A4 4 0 1118 17H6z"/></svg></div>
-        <h3>Nuvem AWS</h3>
-        <p>Desenvolvimento, migração, backup e monitoramento na nuvem. Aplicações que ficam de pé 24/7, com custo sob controle.</p>
-        <span class="tag">Cloud &amp; infraestrutura</span>
-      </div>
-      <div class="serv rev d3">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M7 12h6"/></svg></div>
-        <h3>Criação de sites</h3>
-        <p>Sites institucionais, páginas únicas e landing pages rápidas, modernas e prontas pra converter — integradas ao seu WhatsApp.</p>
-        <span class="tag">Web &amp; landing pages</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CAPACIDADES (abstraído, sem citar cliente) -->
-<section class="secao cap" id="capacidades">
-  <div class="container">
-    <div class="cab rev"><span class="etq">O que resolvemos</span><h2>Tecnologia que já roda em produção, em alto volume</h2><p>Não é teoria. São sistemas e automações que processam grandes volumes todos os dias, com recuperação automática e funcionamento contínuo.</p></div>
-    <div class="grid-cap">
-      <div class="capi rev d1"><div class="ic">⚙️</div><h4>Automação de processos pesados</h4><p>Fluxos que rodavam na mão passam a rodar sozinhos — captura, tratamento e distribuição de dados em escala, sem gargalo humano.</p></div>
-      <div class="capi rev d2"><div class="ic">🤖</div><h4>IA aplicada ao negócio</h4><p>Leitura de documentos, OCR, classificação automática, transcrição de áudio e vídeo e respostas inteligentes — IA resolvendo tarefa real.</p></div>
-      <div class="capi rev d3"><div class="ic">📊</div><h4>Dados &amp; indicadores</h4><p>Consolidação de dados, relatórios e dashboards (BI) que transformam planilha bagunçada em decisão clara.</p></div>
-      <div class="capi rev d1"><div class="ic">🔗</div><h4>Integrações sob demanda</h4><p>Sistemas diferentes conversando via API — ERP, CRM, loja, WhatsApp e bancos de dados, tudo sincronizado.</p></div>
-      <div class="capi rev d2"><div class="ic">☁️</div><h4>Nuvem e processamento contínuo</h4><p>Aplicações em AWS (Lambda, ECS, Fargate, S3), filas transacionais e processamento quase em tempo real, 24/7.</p></div>
-      <div class="capi rev d3"><div class="ic">🛡️</div><h4>Feito pra não cair</h4><p>Recuperação automática de falhas, monitoramento e prevenção — o sistema se vira sozinho quando algo dá errado.</p></div>
-    </div>
-    <div class="stack rev d2">
-      <span>Python</span><span>PHP</span><span>JavaScript</span><span>MySQL</span><span>AWS</span><span>Docker</span><span>APIs</span><span>IA / LLMs</span><span>Power BI</span><span>Automação</span>
-    </div>
-  </div>
-</section>
-
-<!-- COMO FUNCIONA -->
-<section class="secao" id="como">
-  <div class="container">
-    <div class="cab rev"><span class="etq">Como funciona</span><h2>Você traz o problema. A gente resolve.</h2><p>Sem enrolação e sem pacote engessado: você diz o que precisa, a gente diz como faz, quanto custa e entrega.</p></div>
-    <div class="passos">
-      <div class="passo rev d1"><div class="n">1</div><h4>Você nos conta a dor</h4><p>Pelo WhatsApp ou formulário, sem compromisso.</p></div>
-      <div class="passo rev d2"><div class="n">2</div><h4>Diagnóstico</h4><p>Entendemos o processo e o que dá pra resolver com tecnologia.</p></div>
-      <div class="passo rev d3"><div class="n">3</div><h4>Proposta clara</h4><p>Escopo, prazo e valor na mesa — transparente.</p></div>
-      <div class="passo rev d4"><div class="n">4</div><h4>Entrega por etapas</h4><p>Você acompanha e valida em cada passo.</p></div>
-      <div class="passo rev d5"><div class="n">5</div><h4>Suporte contínuo</h4><p>Ficamos do seu lado depois da entrega.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJETOS -->
-<section class="secao servicos" id="projetos">
-  <div class="container">
-    <div class="cab rev"><span class="etq">Projetos</span><h2>Empresas que já contam com a gente</h2><p>De pequenos negócios a operações de alto volume — tecnologia que resolve de verdade.</p></div>
-    <div class="proj-grid">
-      <div class="proj rev d1"><div class="capa">BV</div><div class="txt"><span class="tag">Site &amp; presença digital</span><h4>Barbearia Villas</h4><p>Presença digital e página pronta pra atrair e agendar clientes.</p></div></div>
-      <div class="proj rev d2"><div class="capa">NT</div><div class="txt"><span class="tag">Site &amp; captação</span><h4>Nutricionista Tainá</h4><p>Site profissional com contato direto e captação de pacientes.</p></div></div>
-      <div class="proj rev d3"><div class="capa">RD</div><div class="txt"><span class="tag">Site &amp; vendas</span><h4>RD Motos</h4><p>Vitrine digital para aproximar a loja do cliente.</p></div></div>
-    </div>
-    <p class="rev d2" style="text-align:center;margin-top:26px;color:var(--cinza);font-size:14px">* Ajuste livremente nomes, imagens e descrições dos projetos que você quiser exibir.</p>
-  </div>
-</section>
-
-<!-- MENSAL -->
-<section class="secao mensal" id="mensal">
-  <div class="container">
-    <div class="mensal-box rev">
-      <div>
-        <span class="etq">Parceria mensal</span>
-        <h2>Seu time de tecnologia, sem contratar um time.</h2>
-        <p>Em vez de sumir depois da entrega, a Santana Tech fica do seu lado todo mês — mantendo, evoluindo e criando o que a sua empresa precisar.</p>
-        <a class="btn btn-azul" href="https://wa.me/5511956919990?text=Ol%C3%A1%2C%20quero%20saber%20sobre%20a%20parceria%20mensal%20da%20Santana%20Tech." target="_blank" rel="noopener">Quero ser parceiro</a>
-      </div>
-      <ul class="mensal-lista">
-        <li>Manutenção e evolução dos seus sistemas</li>
-        <li>Novas automações sempre que surgir uma dor</li>
-        <li>Monitoramento e suporte contínuo</li>
-        <li>Prioridade no atendimento</li>
-        <li>Previsibilidade de custo, sem surpresa</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- CONTATO -->
-<section class="secao contato" id="contato">
-  <div class="container">
-    <div class="cab rev"><span class="etq">Contato</span><h2>Vamos resolver isso?</h2><p>Conte o que você precisa. Respondemos rápido e já indicamos o melhor caminho.</p></div>
-    <form class="form rev" id="form" onsubmit="return enviarWpp(event)">
-      <div class="linha">
-        <div><label>Nome</label><input name="nome" placeholder="Seu nome" required></div>
-        <div><label>Empresa (opcional)</label><input name="empresa" placeholder="Nome da empresa"></div>
-      </div>
-      <div class="linha">
-        <div><label>WhatsApp</label><input name="zap" placeholder="(11) 90000-0000" required></div>
-        <div><label>Serviço</label>
-          <select name="servico">
-            <option>Automação com IA / WhatsApp</option>
-            <option>Sistema sob medida</option>
-            <option>Integração de sistemas</option>
-            <option>Dados &amp; dashboards</option>
-            <option>Nuvem AWS</option>
-            <option>Criação de site</option>
-            <option>Outro / preciso de orientação</option>
-          </select>
-        </div>
-      </div>
-      <div class="full"><label>O que você precisa?</label><textarea name="msg" rows="4" placeholder="Descreva o problema ou a ideia" required></textarea></div>
-      <button class="btn btn-azul" type="submit">Enviar pelo WhatsApp</button>
-    </form>
-    <div class="contato-diretos">
-      <a href="https://wa.me/5511956919990" target="_blank" rel="noopener">WhatsApp <b>(11) 95691-9990</b></a>
-      <a href="mailto:comercial@santanatechsp.com.br"><b>comercial@santanatechsp.com.br</b></a>
-      <a href="https://www.instagram.com/santanatechsp/" target="_blank" rel="noopener">Instagram <b>@santanatechsp</b></a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div>
-        <a class="logo" href="#topo" style="color:#fff;margin-bottom:14px"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-8"/></svg></span>Santana Tech</a>
-        <p style="font-size:14px">Automação, IA, sistemas sob medida, integrações e dados. São Paulo e todo o Brasil. Atendimento direto com quem desenvolve.</p>
-      </div>
-      <div><strong>Serviços</strong><a href="#servicos">Automação com IA</a><a href="#servicos">Sistemas sob medida</a><a href="#servicos">Integração de sistemas</a><a href="#servicos">Dados &amp; dashboards</a><a href="#servicos">Nuvem AWS</a><a href="#servicos">Criação de sites</a></div>
-      <div><strong>Contato</strong><a href="https://wa.me/5511956919990" target="_blank" rel="noopener">WhatsApp (11) 95691-9990</a><a href="mailto:comercial@santanatechsp.com.br">comercial@santanatechsp.com.br</a><a href="https://www.instagram.com/santanatechsp/" target="_blank" rel="noopener">Instagram</a><span style="font-size:13px">São Paulo - SP</span></div>
-    </div>
-    <div class="foot-base"><span>© <span id="ano"></span> Santana Tech. Todos os direitos reservados.</span><a href="#topo">Voltar ao topo ↑</a></div>
-  </div>
-</footer>
-
-<a class="wfloat" href="https://wa.me/5511956919990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.9.9.9-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 01-1.9-1.2 7.2 7.2 0 01-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.4c.1-.2.2-.3.2-.5s0-.3 0-.4-.5-1.3-.7-1.7-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3A2.8 2.8 0 006 9.3c0 1.6 1.2 3.2 1.4 3.4s2.3 3.6 5.6 5c.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.4-.6 1.6-1.1s.2-1 .2-1.1-.2-.2-.5-.3z"/></svg></a>
-
-<script>
-document.getElementById('ano').textContent=new Date().getFullYear();
-var head=document.getElementById('head'),prog=document.getElementById('prog');
-function onScroll(){
-  var y=window.scrollY||0;
-  head.classList.toggle('solido',y>40);
-  var h=document.documentElement.scrollHeight-window.innerHeight;
-  prog.style.width=(h>0?(y/h*100):0)+'%';
-}
-window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-/* reveal on scroll */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.15});
-document.querySelectorAll('.rev').forEach(function(el){io.observe(el);});
-
-/* parallax 3D no hero (mouse + scroll) */
-var cena=document.getElementById('cena'),cenaIn=document.getElementById('cenaIn'),rx=6,ry=-16;
-if(cena&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  cena.addEventListener('mousemove',function(ev){
-    var r=cena.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width-.5,py=(ev.clientY-r.top)/r.height-.5;
-    cenaIn.style.transform='rotateX('+(rx-py*10)+'deg) rotateY('+(ry+px*14)+'deg)';
-  });
-  cena.addEventListener('mouseleave',function(){cenaIn.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';});
-  window.addEventListener('scroll',function(){
-    var t=Math.min(1,Math.max(0,window.scrollY/700));
-    cenaIn.style.transform='rotateX('+(rx-t*6)+'deg) rotateY('+(ry+t*16)+'deg) translateY('+(t*-10)+'px)';
-  },{passive:true});
-}
-
-/* menu mobile simples: rola pro contato */
-document.getElementById('menuBtn').addEventListener('click',function(){location.href='#contato';});
-
-/* form -> WhatsApp */
-function enviarWpp(e){
-  e.preventDefault();
-  var f=e.target,txt='Olá! Vim pelo site.%0A%0A'
-    +'*Nome:* '+encodeURIComponent(f.nome.value)+'%0A'
-    +'*Empresa:* '+encodeURIComponent(f.empresa.value||'-')+'%0A'
-    +'*WhatsApp:* '+encodeURIComponent(f.zap.value)+'%0A'
-    +'*Serviço:* '+encodeURIComponent(f.servico.value)+'%0A'
-    +'*Necessidade:* '+encodeURIComponent(f.msg.value);
-  window.open('https://wa.me/5511956919990?text='+txt,'_blank');
-  return false;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santana Tech | Criação de Sites, Sistemas e Automação em São Paulo</title>
+<meta name="description" content="Empresa de tecnologia em São Paulo: criação de sites, desenvolvimento de sistemas personalizados, automação com IA e chatbot para WhatsApp, integração de sistemas via API e dashboards.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://santanatechsp.com.br/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<meta name="theme-color" content="#0098c8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Santana Tech">
+<meta property="og:title" content="Santana Tech | Criação de Sites, Sistemas e Automação em São Paulo">
+<meta property="og:description" content="Empresa de tecnologia em São Paulo: criação de sites, desenvolvimento de sistemas personalizados, automação com IA e chatbot para WhatsApp, integração de sistemas via API e dashboards.">
+<meta property="og:url" content="https://santanatechsp.com.br/">
+<meta property="og:image" content="https://santanatechsp.com.br/assets/capa-santana-tech.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Santana Tech | Criação de Sites, Sistemas e Automação em São Paulo">
+<meta name="twitter:description" content="Empresa de tecnologia em São Paulo: criação de sites, desenvolvimento de sistemas personalizados, automação com IA e chatbot para WhatsApp, integração de sistemas via API e dashboards.">
+<meta name="twitter:image" content="https://santanatechsp.com.br/assets/capa-santana-tech.jpg">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/institucional.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://santanatechsp.com.br/#organization",
+      "name": "Santana Tech",
+      "url": "https://santanatechsp.com.br/",
+      "logo": "https://santanatechsp.com.br/assets/logo.png",
+      "image": "https://santanatechsp.com.br/assets/capa-santana-tech.jpg",
+      "description": "Criação de sites, desenvolvimento de sistemas personalizados, automação com inteligência artificial, integração de sistemas e dashboards para empresas.",
+      "email": "comercial@santanatechsp.com.br",
+      "telephone": "+55-11-95691-9990",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "São Paulo",
+        "addressRegion": "SP",
+        "addressCountry": "BR"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "São Paulo"
+        },
+        {
+          "@type": "Country",
+          "name": "Brasil"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/santana-tech",
+        "https://www.instagram.com/santanatechsp/"
+      ],
+      "foundingDate": "2024"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://santanatechsp.com.br/#website",
+      "url": "https://santanatechsp.com.br/",
+      "name": "Santana Tech",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://santanatechsp.com.br/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://santanatechsp.com.br/#webpage",
+      "url": "https://santanatechsp.com.br/",
+      "name": "Santana Tech | Criação de Sites, Sistemas e Automação em São Paulo",
+      "description": "Empresa de tecnologia em São Paulo: criação de sites, desenvolvimento de sistemas personalizados, automação com IA e chatbot para WhatsApp, integração de sistemas via API e dashboards.",
+      "isPartOf": {
+        "@id": "https://santanatechsp.com.br/#website"
+      },
+      "about": {
+        "@id": "https://santanatechsp.com.br/#organization"
+      },
+      "inLanguage": "pt-BR"
+    }
+  ]
 }
 </script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div id="site-header"></div>
+<main id="conteudo">
+<section class="inst-topo">
+  <div class="container">
+    <div>
+      <span class="etiqueta">Santana Tech · Tecnologia desde 2016</span>
+      <h1>Tecnologia sob medida para a sua empresa <span class="grad-texto">crescer com organização.</span></h1>
+      <p class="lead">Somos uma empresa de tecnologia de São Paulo. Criamos sites, sistemas, automações com inteligência artificial e painéis de dados, sempre pensados para a rotina de cada cliente.</p>
+      <div class="acoes">
+        <a class="btn btn-azul" href="#contato">Solicitar orçamento</a>
+        <a class="btn btn-contorno" href="#servicos">Conhecer os serviços</a>
+      </div>
+      <div class="inst-selos">
+        <div><strong>Desde 2016</strong><span>criando tecnologia</span></div>
+        <div><strong>5,0 <span class="estrelas" aria-hidden="true">★★★★★</span></strong><span>nota no Google</span></div>
+        <div><strong>São Paulo</strong><span>atendemos todo o Brasil</span></div>
+      </div>
+    </div>
+
+    <div class="vitrine" id="vitrine" aria-hidden="true">
+      <div class="vitrine-giro" id="vitrine-giro">
+        <div class="tela tela-site">
+          <div class="tela-barra"><i></i><i></i><i></i><span>suaempresa.com.br</span></div>
+          <div class="site-corpo">
+            <div class="site-menu"><b>Sua Empresa</b><div><i></i><i></i><i></i></div></div>
+            <div class="site-hero">
+              <div><h4>Seu negócio bem apresentado na internet</h4><p>Serviços, fotos, localização e contato em um só lugar.</p><span class="mini-btn">Fale no WhatsApp</span></div>
+              <div class="site-foto"></div>
+            </div>
+            <div class="site-cards"><div><i></i><b></b></div><div><i></i><b></b></div><div><i></i><b></b></div></div>
+          </div>
+        </div>
+        <div class="tela tela-painel">
+          <div class="tela-barra"><i></i><i></i><i></i><span>Painel de resultados</span></div>
+          <div class="painel-mini">
+            <div class="kp"><div><span>Vendas</span><b>R$ 1,19 mi</b><em>▲ 4,6%</em></div><div><span>Pedidos</span><b>6.142</b><em>▲ 3,7%</em></div><div><span>Meta</span><b>103%</b><em>batida</em></div></div>
+            <div class="area"><canvas id="vit-grafico"></canvas></div>
+          </div>
+        </div>
+        <div class="tela tela-chat">
+          <div class="tela-barra"><i></i><i></i><i></i><span>Atendimento automático</span></div>
+          <div class="chat-corpo" id="chat">
+            <div class="balao cli">Oi! Vocês fazem entrega hoje?<small>09:41</small></div>
+            <div class="balao bot">Olá! Fazemos sim, até as 18h. Quer que eu já separe o seu pedido?<small>09:41</small></div>
+            <div class="balao cli">Quero, por favor!<small>09:42</small></div>
+          </div>
+        </div>
+        <span class="tela-rotulo r-site">Sites</span>
+        <span class="tela-rotulo r-painel">Dados e dashboards</span>
+        <span class="tela-rotulo r-chat">IA e WhatsApp</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tecnologias">
+  <div class="container"><b>Tecnologias:</b><span>Python</span><span>PHP</span><span>JavaScript</span><span>Bancos de dados</span><span>APIs</span><span>AWS</span><span>Inteligência Artificial</span></div>
+</div>
+
+<section class="secao" id="quem-somos">
+  <div class="container quem">
+    <div class="quem-texto">
+      <span class="etiqueta">Quem somos</span>
+      <h2 style="font-size:clamp(30px,3.6vw,44px);margin-bottom:18px">Uma empresa de tecnologia que fala a sua língua.</h2>
+      <p>A <strong>Santana Tech</strong> nasceu em 2016 com um objetivo simples: levar tecnologia de qualidade para empresas de todos os tamanhos, sem complicação.</p>
+      <p>Antes de desenvolver, entendemos como a sua empresa funciona. Depois, entregamos a solução em etapas, explicando tudo em linguagem clara, e continuamos ao seu lado depois da entrega.</p>
+      <div class="acoes" style="margin-top:26px"><a class="btn btn-contorno" href="/sobre/">Conheça a nossa história</a></div>
+    </div>
+    <div class="pilares">
+      <div class="pilar revela"><b>01</b><div><h3>Feito sob medida</h3><p>Nada de modelo pronto. Cada projeto segue o processo e os objetivos da sua empresa.</p></div></div>
+      <div class="pilar revela"><b>02</b><div><h3>Atendimento direto</h3><p>Você conversa com quem desenvolve, sem intermediários e sem termos técnicos.</p></div></div>
+      <div class="pilar revela"><b>03</b><div><h3>Transparência</h3><p>Escopo, prazo e valor combinados antes de começar, com entregas acompanhadas por você.</p></div></div>
+      <div class="pilar revela"><b>04</b><div><h3>Suporte contínuo</h3><p>Depois da entrega, seguimos cuidando da manutenção, da segurança e das melhorias.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="servicos">
+  <div class="container">
+    <div class="titulo centro">
+      <span class="etiqueta">Serviços</span>
+      <h2>O que desenvolvemos</h2>
+      <p>Clique no serviço para ver os detalhes.</p>
+    </div>
+    <div class="servicos-lista">
+      <a class="servico-linha revela" href="/sites/" data-tilt="3">
+        <span class="servico-num">01</span>
+        <div class="icone3d">WEB</div>
+        <div class="servico-texto">
+          <h3>Criação de sites</h3>
+          <p>Sites institucionais, páginas únicas e landing pages responsivas, com botão de WhatsApp, domínio próprio e configuração para o Google.</p>
+          <p class="ideal"><b>Indicado para:</b> empresas, comércios, prestadores de serviço e profissionais liberais.</p>
+        </div>
+        <span class="seta" aria-hidden="true">→</span>
+      </a>
+      <a class="servico-linha revela" href="/sistemas-personalizados/" data-tilt="3">
+        <span class="servico-num">02</span>
+        <div class="icone3d">SYS</div>
+        <div class="servico-texto">
+          <h3>Sistemas sob medida</h3>
+          <p>Sistemas web desenvolvidos para o processo da sua empresa: cadastros, pedidos, estoque, agenda, ordens de serviço e relatórios.</p>
+          <p class="ideal"><b>Indicado para:</b> empresas que controlam a operação em planilhas, papel ou sistemas que não atendem o processo.</p>
+        </div>
+        <span class="seta" aria-hidden="true">→</span>
+      </a>
+      <a class="servico-linha revela" href="/solucoes-com-inteligencia-artificial/" data-tilt="3">
+        <span class="servico-num">03</span>
+        <div class="icone3d">IA</div>
+        <div class="servico-texto">
+          <h3>Automação com IA e WhatsApp</h3>
+          <p>Chatbot com inteligência artificial para WhatsApp e automação de tarefas repetitivas, como leitura de documentos, preenchimento de dados e respostas padrão.</p>
+          <p class="ideal"><b>Indicado para:</b> empresas com alto volume de mensagens ou tarefas manuais repetitivas.</p>
+        </div>
+        <span class="seta" aria-hidden="true">→</span>
+      </a>
+      <a class="servico-linha revela" href="/dados-e-dashboards/" data-tilt="3">
+        <span class="servico-num">04</span>
+        <div class="icone3d">BI</div>
+        <div class="servico-texto">
+          <h3>Dados e dashboards</h3>
+          <p>Tratamento e unificação de dados, automação de planilhas, relatórios automáticos e dashboards com os indicadores da empresa.</p>
+          <p class="ideal"><b>Indicado para:</b> empresas que montam relatórios manualmente ou têm dados em várias planilhas e sistemas.</p>
+        </div>
+        <span class="seta" aria-hidden="true">→</span>
+      </a>
+      <a class="servico-linha revela" href="/integracao-api/" data-tilt="3">
+        <span class="servico-num">05</span>
+        <div class="icone3d">API</div>
+        <div class="servico-texto">
+          <h3>Integração de sistemas</h3>
+          <p>Integração entre ERP, CRM, loja virtual, planilhas, WhatsApp e bancos de dados por meio de APIs e rotinas automáticas.</p>
+          <p class="ideal"><b>Indicado para:</b> empresas que usam vários sistemas e transferem dados entre eles manualmente.</p>
+        </div>
+        <span class="seta" aria-hidden="true">→</span>
+      </a>
+      <a class="servico-linha revela" href="/aplicacoes-aws/" data-tilt="3">
+        <span class="servico-num">06</span>
+        <div class="icone3d">AWS</div>
+        <div class="servico-texto">
+          <h3>Nuvem AWS</h3>
+          <p>Desenvolvimento de aplicações, APIs e rotinas automáticas na AWS, migração para a nuvem, backup e monitoramento.</p>
+          <p class="ideal"><b>Indicado para:</b> empresas que precisam hospedar sistemas na nuvem ou migrar de servidores locais.</p>
+        </div>
+        <span class="seta" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container">
+    <div class="titulo centro">
+      <span class="etiqueta">Como trabalhamos</span>
+      <h2>Etapas de cada projeto</h2>
+      <p>Experiência em tecnologia desde 2016. Empresa formalizada em 2024.</p>
+    </div>
+    <div class="etapas">
+      <div class="etapa revela"><div class="esfera">1</div><h3>Levantamento</h3><p>Você envia a necessidade e entendemos o cenário atual.</p></div>
+      <div class="etapa revela"><div class="esfera">2</div><h3>Proposta</h3><p>Escopo, prazo e valor apresentados antes do início.</p></div>
+      <div class="etapa revela"><div class="esfera">3</div><h3>Desenvolvimento</h3><p>Entregas por etapas, com validação a cada entrega.</p></div>
+      <div class="etapa revela"><div class="esfera">4</div><h3>Publicação e suporte</h3><p>Implantação, manutenção e evolução após a entrega.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="container contato-grid">
+    <div>
+      <span class="etiqueta">Contato</span>
+      <h2>Solicite um orçamento</h2>
+      <p class="lead">Preencha o formulário ou chame no WhatsApp. O retorno é feito pelo canal que você preferir.</p>
+      <ul class="contato-lista">
+        <li><i>WA</i><a href="https://wa.me/5511956919990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">(11) 95691-9990</a></li>
+        <li><i>@</i><a href="mailto:comercial@santanatechsp.com.br">comercial@santanatechsp.com.br</a></li>
+        <li><i>SP</i>São Paulo - SP · atendimento em todo o Brasil</li>
+      </ul>
+    </div>
+    <form class="formulario" id="contactForm">
+      <h3>Pedir orçamento</h3>
+      <div class="form-linha">
+        <label>Seu nome<input autocomplete="name" id="contactName" required type="text"></label>
+        <label>Empresa (opcional)<input autocomplete="organization" id="contactCompany" type="text"></label>
+      </div>
+      <div class="form-linha">
+        <label>E-mail<input autocomplete="email" id="contactEmail" required type="email"></label>
+        <label>WhatsApp<input autocomplete="tel" id="contactPhone" type="tel"></label>
+      </div>
+      <label>Serviço
+        <select id="contactSolution" required>
+          <option value="">Selecione</option><option>Criação de sites</option><option>Sistemas sob medida</option><option>Automação com IA e WhatsApp</option><option>Dados e dashboards</option><option>Integração de sistemas</option><option>Nuvem AWS</option><option>Outro / preciso de orientação</option>
+        </select>
+      </label>
+      <label>Descreva sua necessidade<textarea id="contactMessage" placeholder="Descreva brevemente o que você precisa." required></textarea></label>
+      <div class="form-botoes">
+        <button class="btn btn-azul" type="submit">Enviar pelo WhatsApp →</button>
+        <button class="btn btn-contorno" id="sendEmailButton" type="button">Enviar por e-mail</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="/js/chart.umd.js" defer></script>
+<script src="/js/painel-demo.js" defer></script>
+<script src="/js/home-inst.js" defer></script>
+<script src="/js/site.js" defer></script>
+<script>
+(function () {
+  const form = document.getElementById('contactForm');
+  const emailButton = document.getElementById('sendEmailButton');
+  if (!form) return;
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function data() {
+    return { name: val('contactName'), company: val('contactCompany'), email: val('contactEmail'),
+             phone: val('contactPhone'), solution: val('contactSolution'), message: val('contactMessage') };
+  }
+  function text(d) {
+    return ['Olá, gostaria de solicitar um orçamento.', '', 'Nome: ' + d.name,
+      'Empresa: ' + (d.company || 'Não informado'), 'E-mail: ' + d.email,
+      'WhatsApp: ' + (d.phone || 'Não informado'), 'Preciso de: ' + d.solution, '', d.message].join('\n');
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    window.open('https://wa.me/5511956919990?text=' + encodeURIComponent(text(data())), '_blank', 'noopener');
+  });
+  if (emailButton) emailButton.addEventListener('click', function () {
+    if (!form.reportValidity()) return;
+    const d = data();
+    window.location.href = 'mailto:comercial@santanatechsp.com.br?cc=' + encodeURIComponent('douglas@santanatechsp.com.br')
+      + '&subject=' + encodeURIComponent('Orçamento (' + d.solution + ') - ' + d.name)
+      + '&body=' + encodeURIComponent(text(d));
+  });
+})();
+</script>
+<script src="/js/components.js"></script>
 </body>
 </html>
