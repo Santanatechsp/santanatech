@@ -45,7 +45,6 @@
     bar.querySelector('.ck-no').addEventListener('click', function () { try { localStorage.setItem(KEY, 'rejected'); } catch (e) {} hideBanner(); });
   }
 
-  // permite reabrir o aviso pelo link "Preferências de cookies" no rodapé
   window.stCookiePrefs = function () { try { localStorage.removeItem(KEY); } catch (e) {} showBanner(); };
 
   var choice = null;
