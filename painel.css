@@ -1,0 +1,169 @@
+/* =========================================================
+   SANTANA TECH · PAINEL NA HOME + APRESENTAÇÃO 3D DOS GRÁFICOS
+   Segue o padrão de site.css: Arial, azul #0098c8, fundo branco.
+   ========================================================= */
+
+/* ---------- Topo com o painel aberto ---------- */
+.topo-dados { position: relative; padding: 30px 0 40px; background: #fff; overflow: hidden; }
+.topo-dados::before { content: ""; position: absolute; inset: 0; background: radial-gradient(1100px 420px at 78% -8%, #eaf7fc 0%, rgba(234,247,252,0) 70%); pointer-events: none; }
+.topo-dados .container { position: relative; }
+.topo-texto { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: end; margin-bottom: 22px; }
+.topo-texto h1 { font-size: clamp(30px, 3.1vw, 44px); }
+.topo-texto .lead { margin-top: 12px; max-width: 720px; font-size: 17px; color: var(--cinza); }
+.topo-texto .acoes { justify-content: flex-end; }
+.topo-texto .checks { margin-top: 14px; justify-content: flex-end; gap: 6px 18px; font-size: 14px; }
+.topo-texto .etiqueta { margin-bottom: 10px; }
+
+/* ---------- Janela do painel ---------- */
+.painel-wrap { perspective: 2200px; }
+.painel {
+  border: 1px solid var(--linha); border-radius: 20px; background: #fff; overflow: hidden;
+  box-shadow: 0 2px 4px rgba(11,13,16,.04), 0 40px 90px -20px rgba(0,72,102,.22);
+  transform: rotateX(9deg) scale(.97); transform-origin: 50% 0; transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.painel.reto { transform: none; }
+.painel-barra { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--linha); background: #fbfdfe; }
+.painel-barra .pontos { display: flex; gap: 6px; }
+.painel-barra .pontos i { width: 10px; height: 10px; border-radius: 50%; background: #dfe6ea; }
+.painel-barra .pontos i:first-child { background: #ff6159; } .painel-barra .pontos i:nth-child(2) { background: #ffbd2e; } .painel-barra .pontos i:nth-child(3) { background: #28c940; }
+.painel-barra strong { font-size: 14px; color: var(--preto); }
+.painel-barra small { color: var(--cinza); font-size: 13px; }
+.painel-barra .filtros { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.filtro { padding: 6px 12px; border: 1px solid var(--linha); border-radius: 999px; font-size: 12.5px; color: var(--texto); background: #fff; font-weight: 700; }
+.filtro.ativo { background: var(--preto); color: #fff; border-color: var(--preto); }
+.ao-vivo { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: #0f7a40; font-weight: 700; }
+.ao-vivo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #12a150; box-shadow: 0 0 0 4px rgba(18,161,80,.15); animation: pulsa 2s infinite; }
+@keyframes pulsa { 50% { box-shadow: 0 0 0 7px rgba(18,161,80,0); } }
+
+.painel-corpo { padding: 18px; background: #f6f9fb; display: grid; gap: 14px; }
+.kpis-linha { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.kpi-card { position: relative; padding: 14px 16px 12px; border: 1px solid var(--linha); border-radius: 14px; background: #fff; overflow: hidden; }
+.kpi-card span { display: block; font-size: 12px; font-weight: 700; color: var(--cinza); text-transform: uppercase; letter-spacing: .06em; }
+.kpi-card strong { display: block; margin-top: 6px; font-size: 26px; color: var(--preto); letter-spacing: -.02em; line-height: 1.1; }
+.kpi-card em { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-style: normal; font-size: 12.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.kpi-card em.sobe { color: #0f7a40; background: #e7f6ee; }
+.kpi-card em.desce { color: #b4232a; background: #fdecec; }
+.kpi-card em + small { margin-left: 6px; font-size: 12px; color: var(--cinza); }
+.kpi-card svg { position: absolute; right: 12px; bottom: 12px; width: 84px; height: 30px; }
+.kpi-meta .barra-meta { margin-top: 10px; height: 8px; border-radius: 99px; background: #e9eef2; overflow: hidden; }
+.kpi-meta .barra-meta i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #00b4e6, #0077a3); transition: width 1.4s cubic-bezier(.2,.7,.2,1); }
+
+.graficos-grade { display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: 14px; }
+.graficos-grade.b { grid-template-columns: 1fr 1fr 1.2fr; }
+.graficos-grade.c { grid-template-columns: 1.5fr 1fr; }
+.g-card { padding: 16px 18px 14px; border: 1px solid var(--linha); border-radius: 14px; background: #fff; min-width: 0; }
+.g-card header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.g-card h3 { font-size: 15px; letter-spacing: 0; }
+.g-card header small { font-size: 12px; color: var(--cinza); white-space: nowrap; }
+.g-area { position: relative; height: 230px; }
+.g-area.baixa { height: 200px; }
+.leitura { margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--linha); font-size: 13px; color: var(--cinza); line-height: 1.45; }
+.leitura b { color: var(--preto); }
+.painel-nota { margin-top: 16px; text-align: center; font-size: 13.5px; color: var(--cinza); }
+
+/* mapa de calor */
+.pd-calor { display: grid; grid-template-columns: 34px repeat(7, 1fr); gap: 4px; font-size: 11.5px; }
+.pd-calor b { color: var(--cinza); font-weight: 700; text-align: center; align-self: center; }
+.pd-calor i { display: grid; place-items: center; height: 26px; border-radius: 6px; font-style: normal; font-weight: 700; font-size: 11px; }
+
+/* mapa do Brasil em quadrados */
+.uf-mapa { display: grid; grid-template-columns: repeat(6, 44px); grid-auto-rows: 38px; gap: 4px; }
+.uf-mapa i { display: grid; place-items: center; border-radius: 7px; font-style: normal; font-size: 11px; font-weight: 700; }
+.uf-bloco { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; }
+.uf-ranking { display: grid; gap: 10px; }
+.uf-ranking div { display: grid; grid-template-columns: 30px 1fr 52px; gap: 10px; align-items: center; font-size: 13px; }
+.uf-ranking div b { color: var(--preto); }
+.uf-ranking div span { height: 10px; border-radius: 99px; background: linear-gradient(90deg, #0098c8, #7fd3ee); }
+.uf-ranking div small { text-align: right; color: var(--texto); font-weight: 700; }
+
+/* ---------- Apresentação 3D (rola e muda) ---------- */
+.apres { position: relative; background: #fff; border-top: 1px solid var(--linha); overflow-x: clip; }
+.apres-palco { position: sticky; top: var(--hh, 76px); height: calc(100vh - var(--hh, 76px)); min-height: 560px; display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: 30px; }
+.apres-palco::before { content: ""; position: absolute; left: 50%; bottom: -40%; width: 1200px; height: 600px; transform: translateX(-30%); background: radial-gradient(closest-side, #eaf7fc, rgba(234,247,252,0)); pointer-events: none; }
+.apres-txt { position: relative; z-index: 3; min-width: 0; }
+.apres-cena { min-width: 0; }
+.apres-passo { font-size: 13px; font-weight: 700; color: var(--azul-forte); letter-spacing: .14em; text-transform: uppercase; }
+.apres-txt h2 { margin: 12px 0 14px; font-size: clamp(26px, 2.6vw, 38px); }
+.apres-txt p { font-size: 17px; color: var(--cinza); }
+.apres-txt ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.apres-txt li { position: relative; padding-left: 26px; font-size: 15.5px; color: var(--texto); }
+.apres-txt li::before { content: ""; position: absolute; left: 0; top: 7px; width: 14px; height: 9px; border-left: 3px solid var(--azul); border-bottom: 3px solid var(--azul); transform: rotate(-45deg); }
+.apres-txt .troca { transition: opacity .35s ease, transform .35s ease; }
+.apres-txt .troca.sai { opacity: 0; transform: translateY(10px); }
+.apres-pontos { display: flex; gap: 8px; margin-top: 26px; }
+.apres-pontos button { width: 30px; height: 6px; border: 0; padding: 0; border-radius: 99px; background: #dbe4ea; cursor: pointer; transition: background .3s, width .3s; }
+.apres-pontos button.on { width: 54px; background: var(--azul); }
+
+.apres-cena { position: relative; z-index: 1; height: 100%; display: grid; place-items: center; perspective: 1800px; }
+.anel { position: relative; width: 600px; height: 410px; transform-style: preserve-3d; }
+.anel-giro { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.face { position: absolute; inset: 0; padding: 18px 20px; border: 1px solid var(--linha); border-radius: 18px; background: #fff; backface-visibility: hidden; box-shadow: 0 30px 70px -24px rgba(0,72,102,.28); transition: opacity .6s ease, filter .6s ease; }
+.face header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.face h3 { font-size: 16px; letter-spacing: 0; }
+.face header small { font-size: 12px; color: var(--cinza); }
+.face .g-area { height: 320px; }
+.face .kpis-mini { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.face .kpis-mini .kpi-card strong { font-size: 22px; }
+.face .kpis-mini .kpi-card svg { width: 64px; height: 24px; }
+.sombra-chao { position: absolute; left: 10%; right: 10%; bottom: -40px; height: 40px; background: radial-gradient(closest-side, rgba(0,60,90,.18), rgba(0,60,90,0)); transform: rotateX(90deg); }
+
+/* relatório em PDF */
+.pdf { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: 330px; }
+.pdf-folha { position: relative; padding: 18px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; box-shadow: 0 12px 30px -10px rgba(0,0,0,.18); font-size: 11px; color: var(--texto); overflow: hidden; }
+.pdf-folha.atras { transform: rotate(-3deg) translate(8px, 6px); }
+.pdf-folha h4 { margin: 0 0 4px; font-size: 14px; color: var(--preto); }
+.pdf-folha .faixa { height: 4px; margin: -18px -18px 14px; background: var(--grad); }
+.pdf-folha .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+.pdf-folha .mini div { padding: 6px; border-radius: 6px; background: #f3f8fb; }
+.pdf-folha .mini b { display: block; font-size: 12px; white-space: nowrap; color: var(--preto); }
+.pdf-folha ol { margin: 8px 0 0; padding-left: 16px; display: grid; gap: 5px; line-height: 1.4; }
+.pdf-folha .g-area { height: 120px !important; }
+.pdf-folha .selo { position: absolute; right: 12px; bottom: 10px; padding: 4px 8px; border-radius: 4px; background: #eaf7fc; color: var(--azul-forte); font-weight: 700; font-size: 10px; }
+
+/* ---------- Números de confiança ---------- */
+.confianca { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.confianca div { padding: 22px; border: 1px solid var(--linha); border-radius: 16px; background: #fff; box-shadow: var(--sombra-1); }
+.confianca strong { display: block; font-size: 30px; color: var(--preto); }
+.confianca span { font-size: 14.5px; color: var(--cinza); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1100px) {
+  .topo-texto { grid-template-columns: 1fr; gap: 18px; }
+  .topo-texto .acoes, .topo-texto .checks { justify-content: flex-start; }
+  .kpis-linha { grid-template-columns: repeat(3, 1fr); }
+  .graficos-grade, .graficos-grade.b, .graficos-grade.c { grid-template-columns: 1fr 1fr; }
+  .graficos-grade > :first-child { grid-column: 1 / -1; }
+  .confianca { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .apres-palco { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; gap: 6px; padding-top: 16px; }
+  .apres-txt h2 { margin: 6px 0 6px; font-size: 22px; }
+  .apres-txt p { font-size: 15px; }
+  .apres-txt ul, .apres-pontos { display: none; }
+  .apres-cena { display: block; position: relative; }
+  .anel { position: absolute; left: 50%; top: 4px; margin-left: -300px; transform: scale3d(var(--esc, .6), var(--esc, .6), var(--esc, .6)); transform-origin: 50% 0; }
+}
+@media (max-width: 700px) {
+  .topo-dados { padding-top: 28px; }
+  .painel { transform: none; border-radius: 16px; }
+  .painel-barra { flex-wrap: wrap; }
+  .painel-barra .filtros { margin-left: 0; }
+  .painel-corpo { padding: 10px; gap: 10px; }
+  .kpis-linha { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpis-linha .kpi-card:last-child { grid-column: 1 / -1; }
+  .kpi-card strong { font-size: 22px; }
+  .kpi-card em + small { display: none; }
+  .topo-texto .checks { display: none; }
+  .topo-texto .lead { font-size: 16px; }
+  .topo-texto h1 { font-size: 29px; }
+  .kpi-card svg { width: 56px; }
+  .graficos-grade, .graficos-grade.b, .graficos-grade.c { grid-template-columns: 1fr; }
+  .confianca { grid-template-columns: 1fr 1fr; }
+  .confianca strong { font-size: 24px; }
+}
+
+.face .kpi-card em + small { display: none; }
+.face .kpi-card { padding-bottom: 14px; }
+.pdf-leg { display: grid; gap: 6px; margin-top: 10px; }
+.pdf-leg div { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; }
+.pdf-leg i { width: 10px; height: 10px; border-radius: 3px; }

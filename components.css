@@ -1,0 +1,142 @@
+/* =========================================================
+   SANTANA TECH — CABEÇALHO, MENU E RODAPÉ (todas as páginas)
+   Cores do logo: azul #0098C8 + preto. Fonte: Arial.
+   ========================================================= */
+
+/* Arial em todo o site, inclusive páginas antigas */
+html body,
+html body h1, html body h2, html body h3, html body h4, html body h5, html body h6,
+html body p, html body a, html body span, html body small, html body strong, html body b,
+html body li, html body label, html body button, html body input, html body select,
+html body textarea, html body summary, html body div, html body article, html body i {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* ---------- Cabeçalho ---------- */
+.st-header {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255, 255, 255, .97);
+  border-bottom: 1px solid #e3e8ec;
+  backdrop-filter: blur(12px);
+}
+.st-header-inner {
+  width: min(calc(100% - 40px), 1140px); margin: 0 auto;
+  min-height: 76px; display: flex; align-items: center; gap: 28px;
+}
+.st-logo img { width: 160px; height: auto; display: block; }
+
+.st-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.st-nav > a, .st-servicos-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 10px;
+  color: #0b0d10; font-size: 16px; font-weight: 700; text-decoration: none;
+  background: none; border: 0; cursor: pointer;
+}
+.st-nav > a:hover, .st-servicos-btn:hover, .st-servicos.aberto .st-servicos-btn,
+.st-nav > a.active { color: #0081ab; background: #e9f7fc; }
+.st-servicos-btn svg { width: 12px; height: 12px; transition: transform .15s; }
+.st-servicos.aberto .st-servicos-btn svg { transform: rotate(180deg); }
+
+/* Lista suspensa de serviços */
+.st-servicos { position: relative; }
+.st-servicos-lista {
+  position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+  width: 640px; padding: 14px; border-radius: 16px; background: #fff;
+  border: 1px solid #e3e8ec; box-shadow: 0 24px 60px rgba(11, 13, 16, .14);
+  display: none; grid-template-columns: 1fr 1fr; gap: 4px;
+}
+.st-servicos-lista::before { /* ponte para o mouse não perder o menu */
+  content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px;
+}
+.st-servicos.aberto .st-servicos-lista { display: grid; }
+@media (hover: hover) and (min-width: 981px) {
+  .st-servicos:hover .st-servicos-lista { display: grid; }
+}
+.st-servicos-lista a {
+  display: block; padding: 14px; border-radius: 12px; text-decoration: none; color: #0b0d10;
+}
+.st-servicos-lista a:hover, .st-servicos-lista a.active { background: #e9f7fc; }
+.st-servicos-lista strong { display: block; font-size: 16px; margin-bottom: 3px; }
+.st-servicos-lista span { display: block; font-size: 14px; color: #5a6169; line-height: 1.4; }
+.st-servicos-lista .st-diag {
+  grid-column: 1 / -1; margin-top: 6px; background: #e9f7fc; color: #0b0d10;
+}
+.st-servicos-lista .st-diag:hover { background: #d6f0f9; }
+.st-servicos-lista .st-diag span { color: #0081ab; }
+
+/* Botão WhatsApp */
+.st-cta {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px;
+  background: #0081ab; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.st-cta:hover { background: #0098c8; }
+.st-cta img { width: 18px; height: 18px; }
+
+/* Botão do menu no celular */
+.st-menu-btn {
+  display: none; margin-left: auto; width: 46px; height: 46px; border-radius: 12px;
+  border: 1px solid #e3e8ec; background: #fff; cursor: pointer;
+  align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+}
+.st-menu-btn span { width: 22px; height: 2px; border-radius: 2px; background: #0b0d10; }
+
+.st-mobile {
+  position: fixed; inset: 76px 0 auto; z-index: 999; max-height: calc(100vh - 76px); overflow-y: auto;
+  padding: 18px 20px 24px; background: #fff; border-bottom: 1px solid #e3e8ec;
+  box-shadow: 0 24px 50px rgba(11, 13, 16, .12);
+}
+.st-mobile a {
+  display: block; padding: 14px 4px; border-bottom: 1px solid #eef1f3;
+  color: #0b0d10; font-size: 17px; font-weight: 700; text-decoration: none;
+}
+.st-mobile .st-mobile-titulo {
+  padding: 16px 4px 6px; color: #0081ab; font-size: 13px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.st-mobile .st-sub { padding-left: 16px; font-weight: 400; }
+.st-mobile .st-mobile-cta {
+  margin-top: 16px; border: 0; border-radius: 12px; background: #0081ab; color: #fff; text-align: center;
+}
+
+@media (max-width: 980px) {
+  .st-nav, .st-header-inner > .st-cta { display: none; }
+  .st-menu-btn { display: inline-flex; }
+}
+@media (max-width: 640px) {
+  .st-header-inner { min-height: 70px; }
+  .st-mobile { inset: 70px 0 auto; max-height: calc(100vh - 70px); }
+  .st-logo img { width: 145px; }
+}
+
+/* ---------- Rodapé ---------- */
+.st-footer { padding: 60px 0 0; background: #ffffff; border-top: 1px solid #e3e8ec; color: #5a6169; }
+.st-footer-grid {
+  width: min(calc(100% - 40px), 1140px); margin: 0 auto;
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 36px;
+}
+.st-footer img { width: 170px; margin-bottom: 14px; }
+.st-footer p { font-size: 15px; line-height: 1.6; max-width: 300px; }
+.st-footer strong { display: block; margin-bottom: 12px; color: #0b0d10; font-size: 16px; }
+.st-footer a, .st-footer span { display: block; margin-bottom: 9px; color: #5a6169; font-size: 15px; text-decoration: none; }
+.st-footer a:hover { color: #0081ab; }
+.st-footer-base {
+  width: min(calc(100% - 40px), 1140px); margin: 40px auto 0; padding: 20px 0;
+  border-top: 1px solid #e3e8ec; display: flex; justify-content: space-between; gap: 16px; font-size: 14px;
+}
+.st-footer-base a, .st-footer-base span { display: inline; margin: 0; }
+.st-footer-base p { max-width: none; font-size: 14px; }
+@media (max-width: 980px) { .st-footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .st-footer-grid { grid-template-columns: 1fr; }
+  .st-footer-base { flex-direction: column; }
+}
+
+/* Botão flutuante de WhatsApp */
+.st-whats {
+  position: fixed; right: 20px; bottom: 20px; z-index: 900;
+  display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+  background: #0081ab; box-shadow: 0 12px 30px rgba(0, 129, 171, .4);
+}
+.st-whats img { width: 30px; height: 30px; }
+
+.component-load-error { padding: 12px; background: #fff1f1; color: #8f2525; font-size: 13px; text-align: center; }
+body.menu-open { overflow: hidden; }
