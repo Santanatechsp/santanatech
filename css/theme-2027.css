@@ -1,0 +1,28 @@
+@font-face{font-family:Manrope;src:url(../assets/2027/manrope.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(../assets/2027/manrope-bold.ttf);font-weight:700;font-display:swap}
+:root{
+ --azul:#009cbe;--azul-forte:#007e9d;--azul-escuro:#005c82;--azul-claro:#edf8fa;--azul-gelo:#f5fafb;--azul-medio:#c5e6ed;--preto:#102735;--texto:#183645;--cinza:#506674;--linha:#dce9ee;--branco:#fff;
+ --grad:linear-gradient(125deg,#008eae,#007b9c);--sombra-1:0 5px 24px #1b516015;--sombra-2:0 20px 60px #1c51611f;--sombra-azul:0 7px 24px #007e9c22
+}
+html body,html body h1,html body h2,html body h3,html body h4,html body h5,html body h6,html body p,html body a,html body span,html body small,html body strong,html body b,html body li,html body label,html body button,html body input,html body select,html body textarea,html body summary,html body div,html body article,html body i{font-family:Manrope,Arial,sans-serif!important}
+.st-header{background:#fffffff5;border-bottom-color:#e3eef2}
+.st-header-inner{width:89%;max-width:1320px;min-height:76px;gap:22px}
+.st-logo img{width:185px;height:auto}
+.st-nav>a,.st-servicos-btn{color:#38505e;font-size:13px;border-radius:6px}
+.st-nav>a:hover,.st-servicos-btn:hover,.st-nav>a.active{color:#007e9d;background:#edf8fa}
+.st-cta{background:var(--grad);font-size:13px;padding:12px 16px;border-radius:7px;box-shadow:var(--sombra-azul)}
+.st-menu-btn{border:none;border-radius:5px}
+.st-menu-btn span{background:#153d50}
+.st-mobile a{color:#173c4a}
+.st-footer{border-top-color:#dfecef;color:#526d7b}
+.st-footer-grid,.st-footer-base{width:88%;max-width:1320px}
+.st-footer img{width:180px;height:auto}
+.st-footer-grid a,.st-footer-grid span{font-size:13px;color:#526d7b}
+.st-footer-grid strong{color:#153949;font-size:15px}
+.btn{border-radius:7px;font-size:14px;min-height:51px}
+.btn-azul{background:var(--grad);color:#fff;box-shadow:var(--sombra-azul)}
+.btn-azul:hover{box-shadow:0 10px 24px #007e9d33}
+.btn-contorno{border-color:#c4d9e0;color:#183c4e}
+.topo h1,.titulo h2{letter-spacing:-.055em}
+.st-whats{background:#007e9d;box-shadow:0 10px 26px #007e9d38}
+@media(max-width:980px){.st-header-inner{min-height:64px}.st-mobile{inset:64px 0 auto;max-height:calc(100dvh - 64px)}.st-logo img{width:160px}}

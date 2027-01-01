@@ -8,7 +8,8 @@ function gtag() {
   window.dataLayer.push(arguments);
 }
 
-gtag('js', new Date());
+if (/(^|\.)santanatechsp\.com\.br$/i.test(window.location.hostname)) {
+  gtag('js', new Date());
 
 gtag('config', 'G-P7N78K08HX', {
   send_page_view: true
@@ -22,6 +23,7 @@ googleAnalyticsScript.src =
   'https://www.googletagmanager.com/gtag/js?id=G-P7N78K08HX';
 
 document.head.appendChild(googleAnalyticsScript);
+}
 
 
 // ==========================================================
